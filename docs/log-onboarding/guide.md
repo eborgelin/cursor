@@ -483,3 +483,6 @@ Rules that keep searches fast on 100 GB:
 | `scripts/elastic_setup.sh` | Ingest pipeline + index template (`1` = with `wildcard`, `0` = without) |
 | `scripts/elastic_bulk_load.py` | Threaded bulk loader for tests |
 | `scripts/elastic_compare.py` | Runs the needle search 5 ways and prints hits + latency |
+| `app-log-comparison.md` | Application-log scenario (multi-line Java dumps, unseen errors): comparison and per-product process |
+| `scripts/make_app_log.py` | Application-log generator (12 line shapes, stack traces, thread dumps, JSON) |
+| `scripts/elastic_coverage.py` | Line-level recall check for multi-line events |

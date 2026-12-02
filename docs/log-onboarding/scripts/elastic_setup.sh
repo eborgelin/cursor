@@ -15,15 +15,16 @@ fi
 curl -sf -XPUT "$ES/_ingest/pipeline/custom-raw" -H "$H" -d '{
   "description": "Best-effort timestamp + extract EVERY IPv4 in the raw line into ips[]",
   "processors": [
-    {"grok": {"field": "message", "patterns": ["^\\[%{HTTPDATE:_ts}\\] %{GREEDYDATA:_rest}"], "ignore_failure": true}},
-    {"date": {"field": "_ts", "formats": ["dd/MMM/yyyy:HH:mm:ss Z"], "target_field": "@timestamp", "ignore_failure": true}},
+    {"set": {"field": "@timestamp", "value": "{{{_ingest.timestamp}}}"}},
+    {"grok": {"field": "message", "patterns": ["^\\[%{HTTPDATE:_ts}\\]", "^%{TIMESTAMP_ISO8601:_ts}"], "ignore_failure": true}},
+    {"date": {"field": "_ts", "formats": ["dd/MMM/yyyy:HH:mm:ss Z", "yyyy-MM-dd HH:mm:ss,SSS", "ISO8601"], "target_field": "@timestamp", "ignore_failure": true}},
     {"script": {"lang": "painless", "ignore_failure": true, "source":
       "def m = /(?<![0-9])(?:25[0-5]|2[0-4][0-9]|1?[0-9]{1,2})(?:\\.(?:25[0-5]|2[0-4][0-9]|1?[0-9]{1,2})){3}(?![0-9])/.matcher(ctx.message); def l = new ArrayList(); while (m.find()) { l.add(m.group()); } if (l.size() > 0) { ctx.ips = l; }"}},
-    {"remove": {"field": ["_ts", "_rest"], "ignore_missing": true}}
+    {"remove": {"field": "_ts", "ignore_missing": true}}
   ]}' ; echo
 
 curl -sf -XPUT "$ES/_index_template/custom-raw" -H "$H" -d '{
-  "index_patterns": ["custom-raw*"],
+  "index_patterns": ["custom-raw*","app-raw*"],
   "template": {
     "settings": {
       "number_of_shards": 1, "number_of_replicas": 0, "refresh_interval": "30s",
