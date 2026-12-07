@@ -1,0 +1,257 @@
+asset,ip,category,role,department,criticality,essential_service,edr_installed,os,backup_policy,supplier,owner
+SRV-DC01,10.10.1.10,Server,Domänkontrollant,IT-avdelningen,Hög,ja,ja,Windows Server 2022,Daglig,Egen drift,IT-chef
+SRV-DC02,10.10.1.11,Server,Domänkontrollant,IT-avdelningen,Hög,ja,ja,Windows Server 2022,Daglig,Egen drift,IT-chef
+SRV-FIL01,10.10.2.21,Server,Filserver Socialförvaltningen,Socialförvaltningen,Hög,ja,ja,Windows Server 2019,Daglig,Egen drift,Förvaltningschef SOF
+SRV-FIL02,10.10.2.22,Server,Filserver gemensam,Kommunledningsförvaltningen,Hög,nej,ja,Windows Server 2019,Daglig,Egen drift,Förvaltningschef KLF
+SRV-VEEAM01,10.10.3.30,Server,Backupserver,IT-avdelningen,Hög,ja,nej,Windows Server 2019,Ej tillämpligt,Nordic Backup AB,IT-chef
+SRV-SOCSYS01,10.10.4.40,Server,Verksamhetssystem socialtjänst (app),Socialförvaltningen,Hög,ja,ja,Windows Server 2022,Daglig,VerksamhetsData AB,Förvaltningschef SOF
+SRV-SQL01,10.10.4.41,Server,Databasserver,IT-avdelningen,Hög,ja,ja,Windows Server 2022,Daglig,Egen drift,IT-chef
+SRV-WEB01,10.10.5.50,Server,E-tjänsteportalen,Kommunledningsförvaltningen,Hög,ja,ja,Ubuntu 22.04,Daglig,Webbpartner Norr AB,Förvaltningschef KLF
+SRV-EKO01,10.10.4.42,Server,Ekonomisystem,Kommunledningsförvaltningen,Medel,nej,ja,Windows Server 2019,Daglig,EkonomiMoln AB,Förvaltningschef KLF
+SRV-HR01,10.10.4.43,Server,Lön och HR,Kommunledningsförvaltningen,Medel,nej,ja,Windows Server 2019,Daglig,LönePartner AB,Förvaltningschef KLF
+SRV-SKOLA01,10.10.6.60,Server,Skolplattform integration,Barn- och utbildningsförvaltningen,Medel,nej,ja,Windows Server 2022,Veckovis,EduSystem AB,Förvaltningschef BUF
+SRV-VA-SCADA01,10.20.1.10,OT-system,Driftövervakning dricksvatten (SCADA),Teknik- och VA-förvaltningen,Hög,ja,nej,Windows Server 2016,Veckovis,VattenAutomation AB,Förvaltningschef TVF
+SRV-VA-HIST01,10.20.1.11,OT-system,Processhistorik VA,Teknik- och VA-förvaltningen,Medel,ja,nej,Windows Server 2016,Veckovis,VattenAutomation AB,Förvaltningschef TVF
+SRV-GIS01,10.10.7.70,Server,GIS-server,Samhällsbyggnadsförvaltningen,Låg,nej,ja,Windows Server 2019,Veckovis,Egen drift,Förvaltningschef SBF
+SRV-PRINT01,10.10.1.20,Server,Utskriftsserver,IT-avdelningen,Låg,nej,ja,Windows Server 2016,Ingen,Egen drift,IT-chef
+SRV-JUMP01,10.10.1.30,Server,Hopp-server administration,IT-avdelningen,Hög,nej,ja,Windows Server 2022,Daglig,Egen drift,IT-chef
+SRV-BACKUP-OFF,10.30.1.5,Server,Immutabel backupkopia (extern sajt),IT-avdelningen,Hög,ja,ej tillämpligt,Hårdnad Linux-appliance,Ej tillämpligt,Nordic Backup AB,IT-chef
+FW-EDGE01,192.0.2.10,Nätverk,Brandvägg och SSL-VPN (FortiGate),IT-avdelningen,Hög,ja,ej tillämpligt,FortiOS 7.2.5,Konfig daglig,NätSäkerhet AB,IT-chef
+SW-CORE01,10.10.0.1,Nätverk,Kärnswitch,IT-avdelningen,Hög,ja,ej tillämpligt,Nätverks-OS,Konfig daglig,NätSäkerhet AB,IT-chef
+PC-KLF-001,10.100.5.243,Klient,Arbetsstation,Kommunledningsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,per.olsson
+PC-KLF-002,10.100.21.188,Klient,Arbetsstation,Kommunledningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,anna.jansson
+PC-KLF-003,10.100.16.197,Klient,Arbetsstation,Kommunledningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,tobias.oberg
+PC-KLF-004,10.100.9.160,Klient,Arbetsstation,Kommunledningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,amira.oberg
+PC-KLF-005,10.100.6.165,Klient,Arbetsstation,Kommunledningsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,linnea.oberg
+PC-KLF-006,10.100.28.62,Klient,Arbetsstation,Kommunledningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,per.larsson
+PC-KLF-007,10.100.1.91,Klient,Arbetsstation,Kommunledningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,maria.ekstrom
+PC-KLF-008,10.100.10.77,Klient,Arbetsstation,Kommunledningsförvaltningen,Låg,nej,nej,Windows 11 23H2,Ingen (OneDrive),Egen drift,mehmet.gustafsson
+PC-KLF-009,10.100.17.174,Klient,Arbetsstation,Kommunledningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,per.strand
+PC-KLF-010,10.100.3.212,Klient,Arbetsstation,Kommunledningsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,helena.pettersson
+PC-KLF-011,10.100.26.60,Klient,Arbetsstation,Kommunledningsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,patrik.ali
+PC-KLF-012,10.100.18.36,Klient,Arbetsstation,Kommunledningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,ebba.nilsson
+PC-KLF-013,10.100.11.185,Klient,Arbetsstation,Kommunledningsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,mikael.karlsson
+PC-KLF-014,10.100.17.41,Klient,Arbetsstation,Kommunledningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,henrik.engstrom
+PC-KLF-015,10.100.11.187,Klient,Arbetsstation,Kommunledningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,ali.lundgren
+PC-KLF-016,10.100.26.86,Klient,Arbetsstation,Kommunledningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,jonas.lindqvist
+PC-KLF-017,10.100.28.119,Klient,Arbetsstation,Kommunledningsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,karin.sandberg
+PC-KLF-018,10.100.16.38,Klient,Arbetsstation,Kommunledningsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,lars.eriksson
+PC-KLF-019,10.100.26.217,Klient,Arbetsstation,Kommunledningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,karin.nystrom
+PC-KLF-020,10.100.5.26,Klient,Arbetsstation,Kommunledningsförvaltningen,Låg,nej,nej,Windows 10 22H2,Ingen (OneDrive),Egen drift,anders.engstrom
+PC-ITA-021,10.101.14.213,Klient,Arbetsstation,IT-avdelningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,oskar.karlsson
+PC-ITA-022,10.101.22.62,Klient,Arbetsstation,IT-avdelningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,ida.bengtsson
+PC-ITA-023,10.101.12.161,Klient,Arbetsstation,IT-avdelningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,cecilia.sjoberg
+PC-ITA-024,10.101.1.181,Klient,Arbetsstation,IT-avdelningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,tobias.hosseini
+PC-ITA-025,10.101.4.127,Klient,Arbetsstation,IT-avdelningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,maria.lindberg
+PC-ITA-026,10.101.18.193,Klient,Arbetsstation,IT-avdelningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,josefin.yilmaz
+PC-ITA-027,10.101.4.169,Klient,Arbetsstation,IT-avdelningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,mikael.hedlund
+PC-ITA-028,10.101.14.194,Klient,Arbetsstation,IT-avdelningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,jonas.eriksson
+PC-SOF-029,10.102.28.189,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,eva.lindqvist
+PC-SOF-030,10.102.6.11,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,ali.jansson
+PC-SOF-031,10.102.9.98,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,malin.bengtsson
+PC-SOF-032,10.102.29.119,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,jesper.lindberg
+PC-SOF-033,10.102.18.235,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,klara.holm
+PC-SOF-034,10.102.17.225,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,ali.forsberg
+PC-SOF-035,10.102.14.182,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,klara.berg
+PC-SOF-036,10.102.15.82,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,sara.ali
+PC-SOF-037,10.102.15.196,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,patrik.ekstrom
+PC-SOF-038,10.102.4.100,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,amira.lindqvist
+PC-SOF-039,10.102.13.152,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,lars.bengtsson
+PC-SOF-040,10.102.13.10,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,klara.jansson
+PC-SOF-041,10.102.19.139,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,anders.sjoberg
+PC-SOF-042,10.102.7.64,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,mehmet.svensson
+PC-SOF-043,10.102.3.102,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,nora.holm
+PC-SOF-044,10.102.6.245,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,gustav.ali
+PC-SOF-045,10.102.9.12,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,ali.engstrom
+PC-SOF-046,10.102.8.36,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,niklas.lindqvist
+PC-SOF-047,10.102.7.61,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,sara.gustafsson
+PC-SOF-048,10.102.14.238,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,nej,Windows 11 23H2,Ingen (OneDrive),Egen drift,lars.forsberg
+PC-SOF-049,10.102.24.64,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,viktor.dahl
+PC-SOF-050,10.102.16.62,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,per.oberg
+PC-SOF-051,10.102.24.15,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,nej,Windows 11 23H2,Ingen (OneDrive),Egen drift,sofia.jonsson
+PC-SOF-052,10.102.17.208,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,per.dahl
+PC-SOF-053,10.102.9.180,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,ebba.hosseini
+PC-SOF-054,10.102.3.73,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,nej,Windows 11 22H2,Ingen (OneDrive),Egen drift,anna.karlsson
+PC-SOF-055,10.102.26.228,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,nej,Windows 11 23H2,Ingen (OneDrive),Egen drift,mehmet.ekstrom
+PC-SOF-056,10.102.12.219,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,gustav.andersson
+PC-SOF-057,10.102.26.63,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,ahmed.jansson
+PC-SOF-058,10.102.24.147,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,cecilia.hosseini
+PC-SOF-059,10.102.12.126,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,mikael.lindqvist
+PC-SOF-060,10.102.10.54,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,mikael.jansson
+PC-SOF-061,10.102.28.179,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,viktor.larsson
+PC-SOF-062,10.102.4.55,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,magnus.karlsson
+PC-SOF-063,10.102.24.70,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,hanna.jonsson
+PC-SOF-064,10.102.20.160,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,mikael.nystrom
+PC-SOF-065,10.102.1.95,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,oskar.johansson
+PC-SOF-066,10.102.27.33,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,gustav.lindqvist
+PC-SOF-067,10.102.17.218,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,sara.strand
+PC-SOF-068,10.102.24.195,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,frida.sandberg
+PC-SOF-069,10.102.14.20,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,ahmed.gustafsson
+PC-SOF-070,10.102.1.158,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,fatima.olsson
+PC-SOF-071,10.102.21.225,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,oskar.oberg
+PC-SOF-072,10.102.15.239,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,jonas.sandberg
+PC-SOF-073,10.102.19.237,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,elin.jansson
+PC-SOF-074,10.102.22.144,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,amira.nystrom
+PC-SOF-075,10.102.15.107,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,fredrik.larsson
+PC-SOF-076,10.102.20.62,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,sara.hansson
+PC-SOF-077,10.102.14.120,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,linnea.aberg
+PC-SOF-078,10.102.14.68,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,tobias.dahl
+PC-SOF-079,10.102.18.227,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,amira.karlsson
+PC-SOF-080,10.102.16.125,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,nej,Windows 11 23H2,Ingen (OneDrive),Egen drift,ebba.hansson
+PC-SOF-081,10.102.25.248,Klient,Arbetsstation,Socialförvaltningen,Låg,nej,nej,Windows 11 22H2,Ingen (OneDrive),Egen drift,mikael.forsberg
+PC-BUF-082,10.103.9.107,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,elin.persson
+PC-BUF-083,10.103.23.250,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,tobias.olsson
+PC-BUF-084,10.103.28.15,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,mehmet.engstrom
+PC-BUF-085,10.103.5.130,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,henrik.svensson
+PC-BUF-086,10.103.29.114,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,ida.hansson
+PC-BUF-087,10.103.24.239,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,fredrik.johansson
+PC-BUF-088,10.103.23.239,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,ali.larsson
+PC-BUF-089,10.103.15.33,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,ebba.wikstrom
+PC-BUF-090,10.103.22.10,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,lena.holm
+PC-BUF-091,10.103.17.222,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,malin.wikstrom
+PC-BUF-092,10.103.8.133,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,anders.hedlund
+PC-BUF-093,10.103.30.29,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,ahmed.larsson
+PC-BUF-094,10.103.14.24,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,elin.pettersson
+PC-BUF-095,10.103.22.181,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,ida.ekstrom
+PC-BUF-096,10.103.10.51,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,jesper.andersson
+PC-BUF-097,10.103.17.22,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,malin.hosseini
+PC-BUF-098,10.103.15.83,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,lars.hosseini
+PC-BUF-099,10.103.15.240,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,magnus.hosseini
+PC-BUF-100,10.103.14.77,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,frida.bengtsson
+PC-BUF-101,10.103.29.138,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,anders.svensson
+PC-BUF-102,10.103.9.36,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,viktor.sjoberg
+PC-BUF-103,10.103.28.106,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,karin.pettersson
+PC-BUF-104,10.103.24.14,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,jonas.larsson
+PC-BUF-105,10.103.5.185,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,lena.hedlund
+PC-BUF-106,10.103.25.239,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,jesper.engstrom
+PC-BUF-107,10.103.27.47,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,frida.forsberg
+PC-BUF-108,10.103.26.174,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,ali.gustafsson
+PC-BUF-109,10.103.13.69,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,jesper.svensson
+PC-BUF-110,10.103.25.149,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,josefin.wikstrom
+PC-BUF-111,10.103.14.88,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,cecilia.sandberg
+PC-BUF-112,10.103.13.175,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,mehmet.andersson
+PC-BUF-113,10.103.16.171,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,ingrid.hansson
+PC-BUF-114,10.103.5.70,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,cecilia.gustafsson
+PC-BUF-115,10.103.22.218,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,oskar.nilsson
+PC-BUF-116,10.103.26.213,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,frida.jansson
+PC-BUF-117,10.103.24.127,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,anna.lindberg
+PC-BUF-118,10.103.21.24,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,anna.gustafsson
+PC-BUF-119,10.103.29.30,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,tobias.nilsson
+PC-BUF-120,10.103.24.29,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,ali.oberg
+PC-BUF-121,10.103.6.191,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,per.engstrom
+PC-BUF-122,10.103.25.55,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,sara.berg
+PC-BUF-123,10.103.29.219,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,elin.sjoberg
+PC-BUF-124,10.103.26.52,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,oskar.sjoberg
+PC-BUF-125,10.103.2.60,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,henrik.lindberg
+PC-BUF-126,10.103.17.178,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,klara.dahl
+PC-BUF-127,10.103.21.233,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,jonas.sjoberg
+PC-BUF-128,10.103.4.45,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,fredrik.persson
+PC-BUF-129,10.103.10.157,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,gustav.lundgren
+PC-BUF-130,10.103.11.115,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,anna.aberg
+PC-BUF-131,10.103.16.169,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,daniel.oberg
+PC-BUF-132,10.103.11.50,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,klara.yilmaz
+PC-BUF-133,10.103.15.203,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,sofia.svensson
+PC-BUF-134,10.103.19.250,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,sofia.hosseini
+PC-BUF-135,10.103.29.80,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,mats.johansson
+PC-BUF-136,10.103.14.109,Klient,Arbetsstation,Barn- och utbildningsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,sara.oberg
+PC-VOF-137,10.104.28.185,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,lars.pettersson
+PC-VOF-138,10.104.26.50,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,daniel.sandberg
+PC-VOF-139,10.104.12.47,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,mehmet.johansson
+PC-VOF-140,10.104.5.154,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,patrik.persson
+PC-VOF-141,10.104.6.200,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,henrik.sjoberg
+PC-VOF-142,10.104.13.250,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,nej,Windows 11 23H2,Ingen (OneDrive),Egen drift,patrik.berg
+PC-VOF-143,10.104.8.238,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,elin.nilsson
+PC-VOF-144,10.104.29.65,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,malin.sjoberg
+PC-VOF-145,10.104.28.226,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,emma.gustafsson
+PC-VOF-146,10.104.8.116,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,klara.wikstrom
+PC-VOF-147,10.104.18.20,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,lars.wikstrom
+PC-VOF-148,10.104.15.46,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,patrik.engstrom
+PC-VOF-149,10.104.4.31,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,malin.lindberg
+PC-VOF-150,10.104.22.128,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,nora.ali
+PC-VOF-151,10.104.8.125,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,maria.sandberg
+PC-VOF-152,10.104.5.12,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,emma.eriksson
+PC-VOF-153,10.104.25.214,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,lars.strand
+PC-VOF-154,10.104.20.228,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,sofia.jansson
+PC-VOF-155,10.104.29.107,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,nej,Windows 11 23H2,Ingen (OneDrive),Egen drift,jesper.hansson
+PC-VOF-156,10.104.6.20,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,erik.dahl
+PC-VOF-157,10.104.16.201,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,fredrik.holm
+PC-VOF-158,10.104.18.178,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,amira.forsberg
+PC-VOF-159,10.104.11.144,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,josefin.lindberg
+PC-VOF-160,10.104.16.126,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,oskar.larsson
+PC-VOF-161,10.104.3.222,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,anna.svensson
+PC-VOF-162,10.104.5.63,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,hanna.holm
+PC-VOF-163,10.104.15.159,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,magnus.lundgren
+PC-VOF-164,10.104.30.120,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,jonas.pettersson
+PC-VOF-165,10.104.21.121,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,sara.lundgren
+PC-VOF-166,10.104.27.208,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,anna.engstrom
+PC-VOF-167,10.104.15.149,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,maria.aberg
+PC-VOF-168,10.104.20.224,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,niklas.dahl
+PC-VOF-169,10.104.20.39,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,anna.pettersson
+PC-VOF-170,10.104.5.31,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,mats.berg
+PC-VOF-171,10.104.7.124,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,ahmed.ekstrom
+PC-VOF-172,10.104.21.20,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,nora.jansson
+PC-VOF-173,10.104.1.68,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,amira.sandberg
+PC-VOF-174,10.104.10.247,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,amira.wikstrom
+PC-VOF-175,10.104.21.131,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,josefin.aberg
+PC-VOF-176,10.104.20.43,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,ahmed.hosseini
+PC-VOF-177,10.104.11.73,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,viktor.nystrom
+PC-VOF-178,10.104.18.90,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,gustav.eriksson
+PC-VOF-179,10.104.30.233,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,oskar.hosseini
+PC-VOF-180,10.104.16.144,Klient,Arbetsstation,Vård- och omsorgsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,frida.hedlund
+PC-SBF-181,10.105.11.47,Klient,Arbetsstation,Samhällsbyggnadsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,lena.karlsson
+PC-SBF-182,10.105.19.191,Klient,Arbetsstation,Samhällsbyggnadsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,ebba.aberg
+PC-SBF-183,10.105.2.223,Klient,Arbetsstation,Samhällsbyggnadsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,amira.sjoberg
+PC-SBF-184,10.105.18.158,Klient,Arbetsstation,Samhällsbyggnadsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,erik.forsberg
+PC-SBF-185,10.105.22.193,Klient,Arbetsstation,Samhällsbyggnadsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,cecilia.johansson
+PC-SBF-186,10.105.18.100,Klient,Arbetsstation,Samhällsbyggnadsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,maria.jonsson
+PC-SBF-187,10.105.7.13,Klient,Arbetsstation,Samhällsbyggnadsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,ahmed.oberg
+PC-SBF-188,10.105.2.70,Klient,Arbetsstation,Samhällsbyggnadsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,jonas.hansson
+PC-SBF-189,10.105.1.198,Klient,Arbetsstation,Samhällsbyggnadsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,nora.jonsson
+PC-SBF-190,10.105.23.213,Klient,Arbetsstation,Samhällsbyggnadsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,anna.holm
+PC-SBF-191,10.105.6.115,Klient,Arbetsstation,Samhällsbyggnadsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,hanna.eriksson
+PC-SBF-192,10.105.30.123,Klient,Arbetsstation,Samhällsbyggnadsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,henrik.ekstrom
+PC-SBF-193,10.105.20.88,Klient,Arbetsstation,Samhällsbyggnadsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,sara.bengtsson
+PC-SBF-194,10.105.16.115,Klient,Arbetsstation,Samhällsbyggnadsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,magnus.pettersson
+PC-SBF-195,10.105.1.53,Klient,Arbetsstation,Samhällsbyggnadsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,per.sjoberg
+PC-SBF-196,10.105.4.207,Klient,Arbetsstation,Samhällsbyggnadsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,erik.nystrom
+PC-SBF-197,10.105.18.240,Klient,Arbetsstation,Samhällsbyggnadsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,daniel.strand
+PC-SBF-198,10.105.24.91,Klient,Arbetsstation,Samhällsbyggnadsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,fatima.pettersson
+PC-SBF-199,10.105.22.43,Klient,Arbetsstation,Samhällsbyggnadsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,patrik.hedlund
+PC-SBF-200,10.105.17.29,Klient,Arbetsstation,Samhällsbyggnadsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,daniel.persson
+PC-TVF-201,10.106.10.197,Klient,Arbetsstation,Teknik- och VA-förvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,magnus.ekstrom
+PC-TVF-202,10.106.1.166,Klient,Arbetsstation,Teknik- och VA-förvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,ali.hedlund
+PC-TVF-203,10.106.4.43,Klient,Arbetsstation,Teknik- och VA-förvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,amira.pettersson
+PC-TVF-204,10.106.19.115,Klient,Arbetsstation,Teknik- och VA-förvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,ingrid.oberg
+PC-TVF-205,10.106.25.154,Klient,Arbetsstation,Teknik- och VA-förvaltningen,Låg,nej,nej,Windows 11 22H2,Ingen (OneDrive),Egen drift,karin.larsson
+PC-TVF-206,10.106.16.63,Klient,Arbetsstation,Teknik- och VA-förvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,fatima.johansson
+PC-TVF-207,10.106.9.112,Klient,Arbetsstation,Teknik- och VA-förvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,mikael.strand
+PC-TVF-208,10.106.10.116,Klient,Arbetsstation,Teknik- och VA-förvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,klara.nilsson
+PC-TVF-209,10.106.30.186,Klient,Arbetsstation,Teknik- och VA-förvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,amira.ali
+PC-TVF-210,10.106.15.196,Klient,Arbetsstation,Teknik- och VA-förvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,gustav.bengtsson
+PC-TVF-211,10.106.16.120,Klient,Arbetsstation,Teknik- och VA-förvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,fredrik.hansson
+PC-TVF-212,10.106.5.33,Klient,Arbetsstation,Teknik- och VA-förvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,klara.lundgren
+PC-TVF-213,10.106.6.224,Klient,Arbetsstation,Teknik- och VA-förvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,malin.johansson
+PC-TVF-214,10.106.7.242,Klient,Arbetsstation,Teknik- och VA-förvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,helena.nystrom
+PC-TVF-215,10.106.8.60,Klient,Arbetsstation,Teknik- och VA-förvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,cecilia.jansson
+PC-TVF-216,10.106.15.122,Klient,Arbetsstation,Teknik- och VA-förvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,gustav.olsson
+PC-TVF-217,10.106.27.164,Klient,Arbetsstation,Teknik- och VA-förvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,oskar.lundgren
+PC-TVF-218,10.106.10.150,Klient,Arbetsstation,Teknik- och VA-förvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,mats.oberg
+PC-TVF-219,10.106.18.182,Klient,Arbetsstation,Teknik- och VA-förvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,klara.sandberg
+PC-TVF-220,10.106.1.167,Klient,Arbetsstation,Teknik- och VA-förvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,sofia.ali
+PC-TVF-221,10.106.29.49,Klient,Arbetsstation,Teknik- och VA-förvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,jonas.gustafsson
+PC-KFF-222,10.107.18.24,Klient,Arbetsstation,Kultur- och fritidsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,amira.persson
+PC-KFF-223,10.107.20.223,Klient,Arbetsstation,Kultur- och fritidsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,sofia.forsberg
+PC-KFF-224,10.107.2.188,Klient,Arbetsstation,Kultur- och fritidsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,frida.sjoberg
+PC-KFF-225,10.107.17.10,Klient,Arbetsstation,Kultur- och fritidsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,tobias.ali
+PC-KFF-226,10.107.5.197,Klient,Arbetsstation,Kultur- och fritidsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,anders.larsson
+PC-KFF-227,10.107.10.209,Klient,Arbetsstation,Kultur- och fritidsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,lena.lindqvist
+PC-KFF-228,10.107.26.214,Klient,Arbetsstation,Kultur- och fritidsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,magnus.berg
+PC-KFF-229,10.107.22.111,Klient,Arbetsstation,Kultur- och fritidsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,patrik.sandberg
+PC-KFF-230,10.107.26.18,Klient,Arbetsstation,Kultur- och fritidsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,mikael.jonsson
+PC-KFF-231,10.107.1.12,Klient,Arbetsstation,Kultur- och fritidsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,oskar.sandberg
+PC-KFF-232,10.107.7.186,Klient,Arbetsstation,Kultur- och fritidsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,cecilia.lundgren
+PC-KFF-233,10.107.10.117,Klient,Arbetsstation,Kultur- och fritidsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,helena.hosseini
+PC-KFF-234,10.107.2.243,Klient,Arbetsstation,Kultur- och fritidsförvaltningen,Låg,nej,ja,Windows 10 22H2,Ingen (OneDrive),Egen drift,ali.eriksson
+PC-KFF-235,10.107.23.237,Klient,Arbetsstation,Kultur- och fritidsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,sofia.hedlund
+PC-KFF-236,10.107.16.65,Klient,Arbetsstation,Kultur- och fritidsförvaltningen,Låg,nej,ja,Windows 11 22H2,Ingen (OneDrive),Egen drift,johan.aberg
+PC-KFF-237,10.107.22.47,Klient,Arbetsstation,Kultur- och fritidsförvaltningen,Låg,nej,ja,Windows 11 23H2,Ingen (OneDrive),Egen drift,emma.andersson

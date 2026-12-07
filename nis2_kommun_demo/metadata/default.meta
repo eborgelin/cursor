@@ -1,0 +1,18 @@
+[]
+access = read : [ * ], write : [ admin, sc_admin ]
+export = none
+
+[props]
+export = system
+
+[eventtypes]
+export = system
+
+[tags]
+export = system
+
+[lookups]
+access = read : [ * ], write : [ admin, sc_admin ]
+
+[savedsearches]
+access = read : [ * ], write : [ admin, sc_admin ]
