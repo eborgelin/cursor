@@ -293,10 +293,10 @@ def build_ledning():
             "| table Åtgärd maturity target | rename maturity as \"Nuvarande mognad\" target as \"Mål\"",
             options={"seriesColors": [AMBER, GREY], "yAxisMax": 5, "legendDisplay": "top"})
     d.table(880, 260, 540, 440, "Rapportering enligt NIS2 art. 23 och GDPR art. 33",
-            Q_REPORT + " | table report_name mottagare Tidsfrist Läge Kvar "
+            Q_REPORT + " | table report_name mottagare Läge Kvar "
                        "| rename report_name as Rapport mottagare as Mottagare",
             colors={"Läge": REPORT_STATUS_COLORS},
-            widths={"Rapport": 170, "Mottagare": 95, "Tidsfrist": 115, "Läge": 95, "Kvar": 65})
+            widths={"Rapport": 200, "Mottagare": 110, "Läge": 110, "Kvar": 80})
     d.chart("splunk.column", 20, 720, 840, 340, "Hotbild: blockerade attacker och EDR-larm per dag",
             f"{E} (sourcetype=nis2:fortigate subtype=ips) OR sourcetype=nis2:edr "
             "| eval Typ=if(sourcetype=\"nis2:edr\",\"EDR-larm\",\"Blockerade attacker (IPS)\") "

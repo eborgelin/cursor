@@ -66,7 +66,7 @@
       "type": "ds.search",
       "name": "ds_18",
       "options": {
-        "query": "search `nis2_report_status` | table report_name mottagare Tidsfrist Läge Kvar | rename report_name as Rapport mottagare as Mottagare",
+        "query": "search `nis2_report_status` | table report_name mottagare Läge Kvar | rename report_name as Rapport mottagare as Mottagare",
         "enableSmartSources": true
       }
     },
@@ -314,20 +314,17 @@
         "showInternalFields": false,
         "columnFormat": {
           "Rapport": {
-            "width": 157
+            "width": 200
           },
           "Mottagare": {
-            "width": 87
-          },
-          "Tidsfrist": {
-            "width": 106
+            "width": 110
           },
           "Läge": {
-            "width": 87,
+            "width": 110,
             "rowColors": "> table | seriesByName(\"Läge\") | matchValue(colorConfig0)"
           },
           "Kvar": {
-            "width": 60
+            "width": 80
           }
         }
       },
