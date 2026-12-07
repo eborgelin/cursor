@@ -8,5 +8,5 @@ step,off,phase,tactic,technique_id,technique,description,data_source
 7,-108000,Lateral rörelse,Lateral Movement,T1021.002,Remote Services: SMB/Windows Admin Shares,svc_backup loggar in via RDP/SMB på 6 servrar (PsExec). Kontot adm-support2 skapas och läggs i Domain Admins.,Windows Security
 8,-100800,Rättighetseskalering,Credential Access,T1003.001,OS Credential Dumping: LSASS Memory,procdump mot LSASS på SRV-FIL01. EDR larmar (medel) men larmet hanteras inte. Missat tillfälle 28 h före kryptering.,"EDR, Sysmon"
 9,-32400,Försvarsundvikande,Impact,T1490,Inhibit System Recovery,Backuptjänsten stoppas och skuggkopior raderas. SRV-VEEAM01 saknar EDR. Nattens backupjobb misslyckas.,"Windows Security, Backup"
-10,-21600,Exfiltrering,Exfiltration,T1567.002,Exfiltration to Cloud Storage,rclone laddar upp 48.3 GB från Socialförvaltningens filyta till extern molnlagring under 5 timmar.,"FortiGate, Sysmon"
+10,-21600,Exfiltrering,Exfiltration,T1567.002,Exfiltration to Cloud Storage,rclone laddar upp 48.2 GB från Socialförvaltningens filyta till extern molnlagring under 5 timmar.,"FortiGate, Sysmon"
 11,-1200,Påverkan,Impact,T1486,Data Encrypted for Impact,Ransomware krypterar cirka 179 000 filer på SRV-FIL01/02 och rensar säkerhetsloggen.,"Sysmon, EDR, Windows Security"

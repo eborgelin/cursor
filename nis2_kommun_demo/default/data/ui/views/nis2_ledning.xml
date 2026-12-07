@@ -1,0 +1,699 @@
+<dashboard version="2" theme="dark">
+  <label>Ledning (CISO)</label>
+  <description>Betydande incidenter, rapporteringsskyldighet, efterlevnad av NIS2 art. 21 och risk per förvaltning.</description>
+  <definition><![CDATA[
+{
+  "title": "Ledningsöversikt (CISO) – NIS2",
+  "description": "Betydande incidenter, rapporteringsskyldighet, efterlevnad av NIS2 art. 21 och risk per förvaltning.",
+  "dataSources": {
+    "ds_4": {
+      "type": "ds.search",
+      "name": "ds_4",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:case | stats latest(status) as status latest(nis2_significant) as sig by case_id | where status!=\"Stängd\" AND sig=\"ja\" | stats count",
+        "enableSmartSources": true
+      }
+    },
+    "ds_6": {
+      "type": "ds.search",
+      "name": "ds_6",
+      "options": {
+        "query": "| inputlookup nis2_demo_state | eval kvar=round((tonumber(t0)+72*3600-now())/3600) | fields kvar",
+        "enableSmartSources": true
+      }
+    },
+    "ds_8": {
+      "type": "ds.search",
+      "name": "ds_8",
+      "options": {
+        "query": "| inputlookup nis2_art21_controls | stats sum(maturity) as m sum(target) as t | eval v=round(100*m/t) | fields v",
+        "enableSmartSources": true
+      }
+    },
+    "ds_10": {
+      "type": "ds.search",
+      "name": "ds_10",
+      "options": {
+        "query": "| inputlookup nis2_identities where account_type=\"person\" | stats count(eval(mfa_enrolled=\"ja\")) as ja count as n | eval v=round(100*ja/n) | fields v",
+        "enableSmartSources": true
+      }
+    },
+    "ds_12": {
+      "type": "ds.search",
+      "name": "ds_12",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:vuln scan_id=SCAN-W3 status=open severity=critical | where days_open>sla_days | stats count",
+        "enableSmartSources": true
+      }
+    },
+    "ds_14": {
+      "type": "ds.search",
+      "name": "ds_14",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:service | stats latest(status) as s by service essential_service | where s!=\"up\" AND essential_service=\"ja\" | stats count",
+        "enableSmartSources": true
+      }
+    },
+    "ds_16": {
+      "type": "ds.search",
+      "name": "ds_16",
+      "options": {
+        "query": "| inputlookup nis2_art21_controls | eval Åtgärd=control_id.\" \".short_name | table Åtgärd maturity target | rename maturity as \"Nuvarande mognad\" target as \"Mål\"",
+        "enableSmartSources": true
+      }
+    },
+    "ds_18": {
+      "type": "ds.search",
+      "name": "ds_18",
+      "options": {
+        "query": "search `nis2_report_status` | table report_name mottagare Tidsfrist Läge Kvar | rename report_name as Rapport mottagare as Mottagare",
+        "enableSmartSources": true
+      }
+    },
+    "ds_20": {
+      "type": "ds.search",
+      "name": "ds_20",
+      "options": {
+        "query": "search `nis2_events` (sourcetype=nis2:fortigate subtype=ips) OR sourcetype=nis2:edr | eval Typ=if(sourcetype=\"nis2:edr\",\"EDR-larm\",\"Blockerade attacker (IPS)\") | timechart span=1d count by Typ",
+        "enableSmartSources": true
+      }
+    },
+    "ds_22": {
+      "type": "ds.search",
+      "name": "ds_22",
+      "options": {
+        "query": "| inputlookup nis2_identities where account_type=\"person\" | stats count as Medarbetare avg(eval(if(training_completed=\"ja\",100,0))) as utb avg(eval(if(mfa_enrolled=\"ja\",100,0))) as mfa by department | join type=left department [search `nis2_events` sourcetype=nis2:vuln scan_id=SCAN-W3 status=open severity IN (\"critical\",\"high\") | lookup nis2_assets asset as dest OUTPUT department | stats count as sarb by department] | fillnull value=0 sarb | eval risk=(100-utb)*0.6+(100-mfa)*0.8+min(sarb,30) | eval Riskklass=case(risk>=45,\"Hög\",risk>=28,\"Medel\",true(),\"Låg\") | eval Utbildning=round(utb).\" %\", MFA=round(mfa).\" %\" | sort - risk | table department Riskklass Utbildning MFA sarb | rename department as Förvaltning sarb as \"Allvarliga sårbarheter\"",
+        "enableSmartSources": true
+      }
+    },
+    "ds_24": {
+      "type": "ds.search",
+      "name": "ds_24",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:service essential_service=ja | timechart span=1h avg(availability) by service",
+        "enableSmartSources": true
+      }
+    },
+    "ds_26": {
+      "type": "ds.search",
+      "name": "ds_26",
+      "options": {
+        "query": "| inputlookup nis2_suppliers where criticality=\"Hög\" | sort nis2_clause risk_class | eval nis2_clause=if(nis2_clause=\"ja\",\"Ja\",\"Nej\") | table supplier service nis2_clause incident_notification_sla risk_class last_review | rename supplier as Leverantör service as Tjänst nis2_clause as \"NIS2-klausul\" incident_notification_sla as \"Incidentrapportering\" risk_class as Riskklass last_review as \"Senaste granskning\" | fields - \"Senaste granskning\"",
+        "enableSmartSources": true
+      }
+    }
+  },
+  "visualizations": {
+    "viz_1": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Ledningsöversikt – NIS2\nFör CISO och kommunledning: läget just nu och hur väl kommunen lever upp till NIS2.",
+        "fontSize": "default",
+        "fontColor": "#A0A8B8"
+      }
+    },
+    "viz_2": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#1E2128",
+        "strokeColor": "#3D4456",
+        "strokeWidth": 1,
+        "rx": 8
+      }
+    },
+    "viz_3": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "majorColor": "> majorValue | rangeValue(majorColorConfig)"
+      },
+      "title": "Betydande incidenter (öppna)",
+      "context": {
+        "majorColorConfig": [
+          {
+            "to": 1,
+            "value": "#65A637"
+          },
+          {
+            "from": 1,
+            "value": "#D93F3C"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_4"
+      }
+    },
+    "viz_5": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "unit": "h kvar",
+        "majorColor": "> majorValue | rangeValue(majorColorConfig)"
+      },
+      "title": "Incidentanmälan (72 h)",
+      "context": {
+        "majorColorConfig": [
+          {
+            "to": 12,
+            "value": "#D93F3C"
+          },
+          {
+            "from": 12,
+            "to": 36,
+            "value": "#F5A623"
+          },
+          {
+            "from": 36,
+            "value": "#65A637"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_6"
+      }
+    },
+    "viz_7": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "unit": "%",
+        "majorColor": "> majorValue | rangeValue(majorColorConfig)"
+      },
+      "title": "NIS2-mognad mot mål",
+      "context": {
+        "majorColorConfig": [
+          {
+            "to": 60,
+            "value": "#D93F3C"
+          },
+          {
+            "from": 60,
+            "to": 80,
+            "value": "#F5A623"
+          },
+          {
+            "from": 80,
+            "value": "#65A637"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_8"
+      }
+    },
+    "viz_9": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "unit": "%",
+        "majorColor": "> majorValue | rangeValue(majorColorConfig)"
+      },
+      "title": "MFA-registrering",
+      "context": {
+        "majorColorConfig": [
+          {
+            "to": 90,
+            "value": "#D93F3C"
+          },
+          {
+            "from": 90,
+            "to": 98,
+            "value": "#F5A623"
+          },
+          {
+            "from": 98,
+            "value": "#65A637"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_10"
+      }
+    },
+    "viz_11": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "majorColor": "> majorValue | rangeValue(majorColorConfig)"
+      },
+      "title": "Kritiska sårb. utanför SLA",
+      "context": {
+        "majorColorConfig": [
+          {
+            "to": 1,
+            "value": "#65A637"
+          },
+          {
+            "from": 1,
+            "value": "#D93F3C"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_12"
+      }
+    },
+    "viz_13": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "majorColor": "> majorValue | rangeValue(majorColorConfig)"
+      },
+      "title": "Samhällsviktiga tj. ur drift",
+      "context": {
+        "majorColorConfig": [
+          {
+            "to": 1,
+            "value": "#65A637"
+          },
+          {
+            "from": 1,
+            "value": "#D93F3C"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_14"
+      }
+    },
+    "viz_15": {
+      "type": "splunk.bar",
+      "options": {
+        "legendDisplay": "top",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "seriesColors": [
+          "#F5A623",
+          "#8B90A0"
+        ],
+        "yAxisMax": 5
+      },
+      "title": "Mognad per säkerhetsåtgärd (0–5) enligt NIS2 art. 20, 21 och 23",
+      "dataSources": {
+        "primary": "ds_16"
+      }
+    },
+    "viz_17": {
+      "type": "splunk.table",
+      "options": {
+        "count": 10,
+        "showRowNumbers": false,
+        "showInternalFields": false,
+        "columnFormat": {
+          "Rapport": {
+            "width": 157
+          },
+          "Mottagare": {
+            "width": 87
+          },
+          "Tidsfrist": {
+            "width": 106
+          },
+          "Läge": {
+            "width": 87,
+            "rowColors": "> table | seriesByName(\"Läge\") | matchValue(colorConfig0)"
+          },
+          "Kvar": {
+            "width": 60
+          }
+        }
+      },
+      "title": "Rapportering enligt NIS2 art. 23 och GDPR art. 33",
+      "context": {
+        "colorConfig0": [
+          {
+            "match": "Klar",
+            "value": "#65A637"
+          },
+          {
+            "match": "Skickad i tid",
+            "value": "#65A637"
+          },
+          {
+            "match": "Skickad för sent",
+            "value": "#F58F39"
+          },
+          {
+            "match": "Försenad",
+            "value": "#D93F3C"
+          },
+          {
+            "match": "Pågår",
+            "value": "#F5A623"
+          },
+          {
+            "match": "Planerad",
+            "value": "#5C9BD6"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_18"
+      }
+    },
+    "viz_19": {
+      "type": "splunk.column",
+      "options": {
+        "legendDisplay": "top",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "overlayFields": [
+          "EDR-larm"
+        ],
+        "showOverlayY2Axis": true,
+        "seriesColors": [
+          "#5C9BD6",
+          "#D93F3C"
+        ]
+      },
+      "title": "Hotbild: blockerade attacker och EDR-larm per dag",
+      "dataSources": {
+        "primary": "ds_20"
+      }
+    },
+    "viz_21": {
+      "type": "splunk.table",
+      "options": {
+        "count": 8,
+        "showRowNumbers": false,
+        "showInternalFields": false,
+        "columnFormat": {
+          "Förvaltning": {
+            "width": 185
+          },
+          "Riskklass": {
+            "width": 74,
+            "rowColors": "> table | seriesByName(\"Riskklass\") | matchValue(colorConfig0)"
+          },
+          "Utbildning": {
+            "width": 78
+          },
+          "MFA": {
+            "width": 64
+          },
+          "Allvarliga sårbarheter": {
+            "width": 97
+          }
+        }
+      },
+      "title": "Riskbild per förvaltning",
+      "context": {
+        "colorConfig0": [
+          {
+            "match": "Hög",
+            "value": "#D93F3C"
+          },
+          {
+            "match": "Medel",
+            "value": "#F5A623"
+          },
+          {
+            "match": "Låg",
+            "value": "#65A637"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_22"
+      }
+    },
+    "viz_23": {
+      "type": "splunk.line",
+      "options": {
+        "legendDisplay": "bottom",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "yAxisMax": 100,
+        "yAxisMin": 0,
+        "lineWidth": 2
+      },
+      "title": "Tillgänglighet för samhällsviktiga tjänster (%)",
+      "dataSources": {
+        "primary": "ds_24"
+      }
+    },
+    "viz_25": {
+      "type": "splunk.table",
+      "options": {
+        "count": 9,
+        "showRowNumbers": false,
+        "showInternalFields": false,
+        "columnFormat": {
+          "Leverantör": {
+            "width": 129
+          },
+          "Tjänst": {
+            "width": 138
+          },
+          "NIS2-klausul": {
+            "width": 78,
+            "rowColors": "> table | seriesByName(\"NIS2-klausul\") | matchValue(colorConfig0)"
+          },
+          "Incidentrapportering": {
+            "width": 87
+          },
+          "Riskklass": {
+            "width": 64,
+            "rowColors": "> table | seriesByName(\"Riskklass\") | matchValue(colorConfig1)"
+          }
+        }
+      },
+      "title": "Leveranskedjan (art. 21.2d): leverantörer med hög kritikalitet",
+      "context": {
+        "colorConfig0": [
+          {
+            "match": "Ja",
+            "value": "#65A637"
+          },
+          {
+            "match": "Nej",
+            "value": "#D93F3C"
+          }
+        ],
+        "colorConfig1": [
+          {
+            "match": "Hög",
+            "value": "#D93F3C"
+          },
+          {
+            "match": "Medel",
+            "value": "#F5A623"
+          },
+          {
+            "match": "Låg",
+            "value": "#65A637"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_26"
+      }
+    }
+  },
+  "inputs": {
+    "input_time": {
+      "type": "input.timerange",
+      "title": "Tidsperiod",
+      "options": {
+        "token": "tr",
+        "defaultValue": "-15d@d,now"
+      }
+    }
+  },
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {
+            "earliest": "$tr.earliest$",
+            "latest": "$tr.latest$"
+          }
+        }
+      }
+    }
+  },
+  "layout": {
+    "globalInputs": [
+      "input_time"
+    ],
+    "layoutDefinitions": {
+      "layout_1": {
+        "type": "absolute",
+        "options": {
+          "width": 1440,
+          "height": 1480,
+          "display": "auto-scale",
+          "backgroundColor": "#0F1117"
+        },
+        "structure": [
+          {
+            "item": "viz_1",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 10,
+              "w": 1400,
+              "h": 60
+            }
+          },
+          {
+            "item": "viz_2",
+            "type": "block",
+            "position": {
+              "x": 10,
+              "y": 80,
+              "w": 1420,
+              "h": 150
+            }
+          },
+          {
+            "item": "viz_3",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 90,
+              "w": 216,
+              "h": 130
+            }
+          },
+          {
+            "item": "viz_5",
+            "type": "block",
+            "position": {
+              "x": 256,
+              "y": 90,
+              "w": 216,
+              "h": 130
+            }
+          },
+          {
+            "item": "viz_7",
+            "type": "block",
+            "position": {
+              "x": 492,
+              "y": 90,
+              "w": 216,
+              "h": 130
+            }
+          },
+          {
+            "item": "viz_9",
+            "type": "block",
+            "position": {
+              "x": 728,
+              "y": 90,
+              "w": 216,
+              "h": 130
+            }
+          },
+          {
+            "item": "viz_11",
+            "type": "block",
+            "position": {
+              "x": 964,
+              "y": 90,
+              "w": 216,
+              "h": 130
+            }
+          },
+          {
+            "item": "viz_13",
+            "type": "block",
+            "position": {
+              "x": 1200,
+              "y": 90,
+              "w": 216,
+              "h": 130
+            }
+          },
+          {
+            "item": "viz_15",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 260,
+              "w": 840,
+              "h": 440
+            }
+          },
+          {
+            "item": "viz_17",
+            "type": "block",
+            "position": {
+              "x": 880,
+              "y": 260,
+              "w": 540,
+              "h": 440
+            }
+          },
+          {
+            "item": "viz_19",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 720,
+              "w": 840,
+              "h": 340
+            }
+          },
+          {
+            "item": "viz_21",
+            "type": "block",
+            "position": {
+              "x": 880,
+              "y": 720,
+              "w": 540,
+              "h": 340
+            }
+          },
+          {
+            "item": "viz_23",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 1080,
+              "w": 840,
+              "h": 380
+            }
+          },
+          {
+            "item": "viz_25",
+            "type": "block",
+            "position": {
+              "x": 880,
+              "y": 1080,
+              "w": 540,
+              "h": 380
+            }
+          }
+        ]
+      }
+    },
+    "tabs": {
+      "items": [
+        {
+          "layoutId": "layout_1",
+          "label": "Översikt"
+        }
+      ]
+    }
+  }
+}
+]]></definition>
+  <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+]]></meta>
+</dashboard>

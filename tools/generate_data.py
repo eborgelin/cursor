@@ -449,6 +449,8 @@ for day in DAYS:
         compromised_night = -1 * DAY < off < 0
         if compromised_night:
             status, msg = "Failed", "Backuptjänsten svarar inte (Veeam Backup Service stoppad)"
+        elif off > 0:
+            status, msg = "Failed", "Ej körd: backupservern isolerad och under återuppbyggnad"
         else:
             status = R.choices(["Success", "Warning", "Failed"], [93, 5, 2])[0]
             msg = {"Success": "Jobbet slutfört", "Warning": "Slutfört med varningar: VSS timeout",
@@ -786,6 +788,11 @@ MFA_ALL = pct(people, "mfa_enrolled")
 HIGH_SUPPLIERS = [x for x in SUPPLIERS if x[2] == "Hög"]
 NO_CLAUSE = sum(1 for x in HIGH_SUPPLIERS if x[3] == "nej")
 
+ART21_SHORT = {
+    "21.2a": "Riskanalys", "21.2b": "Incidenthantering", "21.2c": "Kontinuitet och backup", "21.2d": "Leveranskedjan",
+    "21.2e": "Sårbarhetshantering", "21.2f": "Uppföljning", "21.2g": "Cyberhygien", "21.2h": "Kryptering",
+    "21.2i": "Åtkomstkontroll", "21.2j": "MFA", "20": "Ledningens ansvar", "23": "Rapportering",
+}
 ART21 = [
     ("21.2a", "Riskanalys och säkerhetspolicyer", "Policy för informationssäkerhet och riskanalys", 3, 4, "CISO",
      "Riskanalys 2026 genomförd. Saknar systematisk koppling till tillgångsregistret.", "nis2_assets"),
@@ -863,10 +870,11 @@ def main():
     for a in ART21:
         row = dict(zip(["control_id", "control", "description", "maturity", "target", "owner", "assessment", "evidence"], a))
         row["planned_action"], row["due"], row["incident_gap"] = ART21_PLAN[a[0]]
+        row["short_name"] = ART21_SHORT[a[0]]
         art_rows.append(row)
     write_csv("nis2_art21_controls.csv", art_rows,
               ["control_id", "control", "description", "maturity", "target", "owner", "assessment", "evidence",
-               "planned_action", "due", "incident_gap"])
+               "planned_action", "due", "incident_gap", "short_name"])
     write_csv("nis2_mitre_chain.csv", [{k: v for k, v in c.items()} for c in chain],
               ["step", "off", "phase", "tactic", "technique_id", "technique", "description", "data_source"])
     write_csv("nis2_services.csv", [dict(zip(["service", "essential_service", "department", "rto_hours", "host"],
