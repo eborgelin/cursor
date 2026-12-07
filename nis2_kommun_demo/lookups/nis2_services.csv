@@ -1,0 +1,10 @@
+service,essential_service,department,rto_hours,host
+E-tjänsteportalen,ja,Kommunledningsförvaltningen,4,SRV-WEB01
+Verksamhetssystem socialtjänst,ja,Socialförvaltningen,8,SRV-SOCSYS01
+Filtjänster,nej,IT-avdelningen,24,SRV-FIL01
+Skolplattformen,nej,Barn- och utbildningsförvaltningen,24,SRV-SKOLA01
+Ekonomisystemet,nej,Kommunledningsförvaltningen,48,SRV-EKO01
+Lön och HR,nej,Kommunledningsförvaltningen,48,SRV-HR01
+Dricksvatten - driftövervakning (SCADA),ja,Teknik- och VA-förvaltningen,2,SRV-VA-SCADA01
+Microsoft 365,nej,IT-avdelningen,8,moln
+Trygghetslarm (vård och omsorg),ja,Vård- och omsorgsförvaltningen,1,moln
