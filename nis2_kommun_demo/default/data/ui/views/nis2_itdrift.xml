@@ -1,0 +1,753 @@
+<dashboard version="2" theme="dark">
+  <label>IT-drift (IT-chef)</label>
+  <description>Sårbarheter, patch-SLA, backup, MFA, EDR, tjänsternas tillgänglighet och leverantörer.</description>
+  <definition><![CDATA[
+{
+  "title": "IT-drift och cyberhygien (IT-chef) – NIS2",
+  "description": "Sårbarheter, patch-SLA, backup, MFA, EDR, tjänsternas tillgänglighet och leverantörer.",
+  "dataSources": {
+    "ds_4": {
+      "type": "ds.search",
+      "name": "ds_4",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:vuln scan_id=SCAN-W3 status=open severity=critical | stats count",
+        "enableSmartSources": true
+      }
+    },
+    "ds_6": {
+      "type": "ds.search",
+      "name": "ds_6",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:vuln scan_id=SCAN-W3 status=open | stats count(eval(days_open<=sla_days)) as ok count as n | eval v=round(100*ok/n) | fields v",
+        "enableSmartSources": true
+      }
+    },
+    "ds_8": {
+      "type": "ds.search",
+      "name": "ds_8",
+      "options": {
+        "query": "| inputlookup nis2_assets where category IN (\"Server\",\"OT-system\") edr_installed!=\"ej tillämpligt\" | stats count(eval(edr_installed=\"ja\")) as ja count as n | eval v=round(100*ja/n) | fields v",
+        "enableSmartSources": true
+      }
+    },
+    "ds_10": {
+      "type": "ds.search",
+      "name": "ds_10",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:backup job_name=\"Daglig*\" | stats latest(status) as s by job_name | stats count(eval(s=\"Success\")) as ok count as n | eval v=ok.\" av \".n | fields v",
+        "enableSmartSources": true
+      }
+    },
+    "ds_12": {
+      "type": "ds.search",
+      "name": "ds_12",
+      "options": {
+        "query": "| inputlookup nis2_identities where account_type=\"person\" | stats count(eval(mfa_enrolled=\"ja\")) as ja count as n | eval v=round(100*ja/n) | fields v",
+        "enableSmartSources": true
+      }
+    },
+    "ds_14": {
+      "type": "ds.search",
+      "name": "ds_14",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:service | stats latest(status) as s by service essential_service | where s!=\"up\"  | stats count",
+        "enableSmartSources": true
+      }
+    },
+    "ds_16": {
+      "type": "ds.search",
+      "name": "ds_16",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:vuln status=open | eval Allvarlighet=case(severity=\"critical\",\"Kritisk\", severity=\"high\",\"Hög\", severity=\"medium\",\"Medel\", true(),\"Låg\") | eval Skanning=strftime(_time, \"%Y-%m-%d\") | chart count over Skanning by Allvarlighet | table Skanning Kritisk Hög Medel",
+        "enableSmartSources": true
+      }
+    },
+    "ds_18": {
+      "type": "ds.search",
+      "name": "ds_18",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:vuln scan_id=SCAN-W3 status=open severity IN (\"critical\",\"high\") | lookup nis2_assets asset as dest OUTPUT role criticality | where criticality=\"Hög\" OR severity=\"critical\" | eval Allvarlighet=case(severity=\"critical\",\"Kritisk\", severity=\"high\",\"Hög\", severity=\"medium\",\"Medel\", true(),\"Låg\") | eval SLA=if(days_open>sla_days,\"Utanför SLA\",\"Inom SLA\") | sort - cvss days_open | table dest cve signature cvss Allvarlighet days_open SLA | rename dest as Tillgång cve as CVE signature as Sårbarhet cvss as CVSS days_open as \"Dagar öppen\"",
+        "enableSmartSources": true
+      }
+    },
+    "ds_20": {
+      "type": "ds.search",
+      "name": "ds_20",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:backup job_name=\"Daglig*\" | eval Status=case(status=\"Success\",\"Lyckad\", status=\"Warning\",\"Varning\", true(),\"Misslyckad\") | timechart span=1d count by Status",
+        "enableSmartSources": true
+      }
+    },
+    "ds_22": {
+      "type": "ds.search",
+      "name": "ds_22",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:fortigate subtype=ips | timechart span=1d count by attack limit=5 useother=f",
+        "enableSmartSources": true
+      }
+    },
+    "ds_24": {
+      "type": "ds.search",
+      "name": "ds_24",
+      "options": {
+        "query": "| inputlookup nis2_identities where account_type=\"person\" | stats avg(eval(if(mfa_enrolled=\"ja\",100,0))) as MFA avg(eval(if(training_completed=\"ja\",100,0))) as Utbildning by department | eval MFA=round(MFA), Utbildning=round(Utbildning) | sort MFA | rename department as Förvaltning",
+        "enableSmartSources": true
+      }
+    },
+    "ds_26": {
+      "type": "ds.search",
+      "name": "ds_26",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:service | stats latest(status) as s count(eval(status=\"down\")) as down avg(availability) as tillg by service essential_service rto_hours | eval Nedtid_h=round(down*0.25,1), Status=case(s=\"up\",\"I drift\", s=\"degraded\",\"Störd\", true(),\"Ur drift\") | eval \"Inom RTO\"=if(Nedtid_h<=rto_hours,\"Ja\",\"Nej\"), Tillgänglighet=round(tillg,1).\" %\", Samhällsviktig=if(essential_service=\"ja\",\"Ja\",\"Nej\") | sort - Nedtid_h | table service Samhällsviktig Status Tillgänglighet Nedtid_h rto_hours \"Inom RTO\" | rename service as Tjänst Nedtid_h as \"Nedtid (h)\" rto_hours as \"RTO (h)\"",
+        "enableSmartSources": true
+      }
+    },
+    "ds_28": {
+      "type": "ds.search",
+      "name": "ds_28",
+      "options": {
+        "query": "| inputlookup nis2_assets where category IN (\"Server\",\"OT-system\",\"Nätverk\") | join type=left asset [search `nis2_events` sourcetype=nis2:vuln scan_id=SCAN-W3 status=open | rename dest as asset | stats count(eval(severity=\"critical\")) as krit count(eval(severity=\"high\")) as hog by asset] | fillnull value=0 krit hog | eval EDR=case(edr_installed=\"ja\",\"Ja\", edr_installed=\"nej\",\"Nej\", true(),\"Ej tillämpligt\"), Samhällsviktig=if(essential_service=\"ja\",\"Ja\",\"Nej\") | sort - krit - hog | table asset role department criticality Samhällsviktig EDR backup_policy krit hog supplier | rename asset as Tillgång role as Roll department as Förvaltning criticality as Kritikalitet backup_policy as Backup krit as \"Kritiska sårb.\" hog as \"Höga sårb.\" supplier as Leverantör",
+        "enableSmartSources": true
+      }
+    }
+  },
+  "visualizations": {
+    "viz_1": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## IT-drift och cyberhygien\nFör IT-chefen: tekniska åtgärder enligt NIS2 art. 21.2 c, e, g, i och j.",
+        "fontSize": "default",
+        "fontColor": "#A0A8B8"
+      }
+    },
+    "viz_2": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#1E2128",
+        "strokeColor": "#3D4456",
+        "strokeWidth": 1,
+        "rx": 8
+      }
+    },
+    "viz_3": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "majorColor": "> majorValue | rangeValue(majorColorConfig)"
+      },
+      "title": "Kritiska sårbarheter (öppna)",
+      "context": {
+        "majorColorConfig": [
+          {
+            "to": 1,
+            "value": "#65A637"
+          },
+          {
+            "from": 1,
+            "to": 5,
+            "value": "#F5A623"
+          },
+          {
+            "from": 5,
+            "value": "#D93F3C"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_4"
+      }
+    },
+    "viz_5": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "unit": "%",
+        "majorColor": "> majorValue | rangeValue(majorColorConfig)"
+      },
+      "title": "Patch-SLA uppfyllt",
+      "context": {
+        "majorColorConfig": [
+          {
+            "to": 80,
+            "value": "#D93F3C"
+          },
+          {
+            "from": 80,
+            "to": 95,
+            "value": "#F5A623"
+          },
+          {
+            "from": 95,
+            "value": "#65A637"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_6"
+      }
+    },
+    "viz_7": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "unit": "%",
+        "majorColor": "> majorValue | rangeValue(majorColorConfig)"
+      },
+      "title": "EDR-täckning servrar",
+      "context": {
+        "majorColorConfig": [
+          {
+            "to": 90,
+            "value": "#D93F3C"
+          },
+          {
+            "from": 90,
+            "to": 100,
+            "value": "#F5A623"
+          },
+          {
+            "from": 100,
+            "value": "#65A637"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_8"
+      }
+    },
+    "viz_9": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "underLabel": "lyckade jobb",
+        "majorColor": "> majorValue | matchValue(majorColorConfig)"
+      },
+      "title": "Senaste nattens backup",
+      "context": {
+        "majorColorConfig": [
+          {
+            "match": "10 av 10",
+            "value": "#65A637"
+          },
+          {
+            "match": "*",
+            "value": "#D93F3C"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_10"
+      }
+    },
+    "viz_11": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "unit": "%",
+        "majorColor": "> majorValue | rangeValue(majorColorConfig)"
+      },
+      "title": "MFA-registrering",
+      "context": {
+        "majorColorConfig": [
+          {
+            "to": 90,
+            "value": "#D93F3C"
+          },
+          {
+            "from": 90,
+            "to": 98,
+            "value": "#F5A623"
+          },
+          {
+            "from": 98,
+            "value": "#65A637"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_12"
+      }
+    },
+    "viz_13": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "majorColor": "> majorValue | rangeValue(majorColorConfig)"
+      },
+      "title": "Tjänster ur drift eller störda",
+      "context": {
+        "majorColorConfig": [
+          {
+            "to": 1,
+            "value": "#65A637"
+          },
+          {
+            "from": 1,
+            "value": "#D93F3C"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_14"
+      }
+    },
+    "viz_15": {
+      "type": "splunk.column",
+      "options": {
+        "legendDisplay": "top",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "stackMode": "stacked",
+        "seriesColorsByField": {
+          "Kritisk": "#D93F3C",
+          "Hög": "#F58F39",
+          "Medel": "#E8D56A",
+          "Låg": "#5C9BD6"
+        }
+      },
+      "title": "Öppna sårbarheter per veckoskanning",
+      "dataSources": {
+        "primary": "ds_16"
+      }
+    },
+    "viz_17": {
+      "type": "splunk.table",
+      "options": {
+        "count": 6,
+        "showRowNumbers": false,
+        "showInternalFields": false,
+        "columnFormat": {
+          "Tillgång": {
+            "width": 107
+          },
+          "CVE": {
+            "width": 116
+          },
+          "Sårbarhet": {
+            "width": 268
+          },
+          "CVSS": {
+            "width": 49
+          },
+          "Allvarlighet": {
+            "width": 76,
+            "rowColors": "> table | seriesByName(\"Allvarlighet\") | matchValue(colorConfig1)"
+          },
+          "Dagar öppen": {
+            "width": 67
+          },
+          "SLA": {
+            "width": 94,
+            "rowColors": "> table | seriesByName(\"SLA\") | matchValue(colorConfig0)"
+          }
+        }
+      },
+      "title": "Allvarliga sårbarheter på kritiska system (senaste skanning)",
+      "context": {
+        "colorConfig0": [
+          {
+            "match": "Utanför SLA",
+            "value": "#D93F3C"
+          },
+          {
+            "match": "Inom SLA",
+            "value": "#65A637"
+          }
+        ],
+        "colorConfig1": [
+          {
+            "match": "Kritisk",
+            "value": "#D93F3C"
+          },
+          {
+            "match": "Hög",
+            "value": "#F58F39"
+          },
+          {
+            "match": "Medel",
+            "value": "#E8D56A"
+          },
+          {
+            "match": "Låg",
+            "value": "#5C9BD6"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_18"
+      }
+    },
+    "viz_19": {
+      "type": "splunk.column",
+      "options": {
+        "legendDisplay": "top",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "stackMode": "stacked",
+        "seriesColorsByField": {
+          "Lyckad": "#65A637",
+          "Varning": "#F5A623",
+          "Misslyckad": "#D93F3C"
+        }
+      },
+      "title": "Backupjobb per natt",
+      "dataSources": {
+        "primary": "ds_20"
+      }
+    },
+    "viz_21": {
+      "type": "splunk.area",
+      "options": {
+        "legendDisplay": "bottom",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "stackMode": "stacked"
+      },
+      "title": "Attacker mot SSL-VPN-portalen, blockerade av IPS",
+      "dataSources": {
+        "primary": "ds_22"
+      }
+    },
+    "viz_23": {
+      "type": "splunk.bar",
+      "options": {
+        "legendDisplay": "top",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "seriesColors": [
+          "#5C9BD6",
+          "#F5A623"
+        ],
+        "yAxisMax": 100
+      },
+      "title": "MFA och säkerhetsutbildning per förvaltning (%)",
+      "dataSources": {
+        "primary": "ds_24"
+      }
+    },
+    "viz_25": {
+      "type": "splunk.table",
+      "options": {
+        "count": 9,
+        "showRowNumbers": false,
+        "showInternalFields": false,
+        "columnFormat": {
+          "Tjänst": {
+            "width": 193
+          },
+          "Samhällsviktig": {
+            "width": 92
+          },
+          "Status": {
+            "width": 67,
+            "rowColors": "> table | seriesByName(\"Status\") | matchValue(colorConfig0)"
+          },
+          "Tillgänglighet": {
+            "width": 92
+          },
+          "Nedtid (h)": {
+            "width": 67
+          },
+          "RTO (h)": {
+            "width": 58
+          },
+          "Inom RTO": {
+            "width": 67,
+            "rowColors": "> table | seriesByName(\"Inom RTO\") | matchValue(colorConfig1)"
+          }
+        }
+      },
+      "title": "Tjänster: status, nedtid och återställningsmål (RTO)",
+      "context": {
+        "colorConfig0": [
+          {
+            "match": "I drift",
+            "value": "#65A637"
+          },
+          {
+            "match": "Störd",
+            "value": "#F5A623"
+          },
+          {
+            "match": "Ur drift",
+            "value": "#D93F3C"
+          }
+        ],
+        "colorConfig1": [
+          {
+            "match": "Ja",
+            "value": "#65A637"
+          },
+          {
+            "match": "Nej",
+            "value": "#D93F3C"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_26"
+      }
+    },
+    "viz_27": {
+      "type": "splunk.table",
+      "options": {
+        "count": 10,
+        "showRowNumbers": false,
+        "showInternalFields": false,
+        "columnFormat": {
+          "EDR": {
+            "rowColors": "> table | seriesByName(\"EDR\") | matchValue(colorConfig0)"
+          },
+          "Kritikalitet": {
+            "rowColors": "> table | seriesByName(\"Kritikalitet\") | matchValue(colorConfig1)"
+          }
+        }
+      },
+      "title": "Servrar och nätverk: skydd, backup och sårbarheter (art. 21.2c och 21.2i)",
+      "context": {
+        "colorConfig0": [
+          {
+            "match": "Ja",
+            "value": "#65A637"
+          },
+          {
+            "match": "Nej",
+            "value": "#D93F3C"
+          }
+        ],
+        "colorConfig1": [
+          {
+            "match": "Hög",
+            "value": "#D93F3C"
+          },
+          {
+            "match": "Medel",
+            "value": "#F5A623"
+          },
+          {
+            "match": "Låg",
+            "value": "#65A637"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_28"
+      }
+    }
+  },
+  "inputs": {
+    "input_time": {
+      "type": "input.timerange",
+      "title": "Tidsperiod",
+      "options": {
+        "token": "tr",
+        "defaultValue": "-15d@d,now"
+      }
+    }
+  },
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {
+            "earliest": "$tr.earliest$",
+            "latest": "$tr.latest$"
+          }
+        }
+      }
+    }
+  },
+  "layout": {
+    "globalInputs": [
+      "input_time"
+    ],
+    "layoutDefinitions": {
+      "layout_1": {
+        "type": "absolute",
+        "options": {
+          "width": 1440,
+          "height": 1880,
+          "display": "auto-scale",
+          "backgroundColor": "#0F1117"
+        },
+        "structure": [
+          {
+            "item": "viz_1",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 10,
+              "w": 1400,
+              "h": 60
+            }
+          },
+          {
+            "item": "viz_2",
+            "type": "block",
+            "position": {
+              "x": 10,
+              "y": 80,
+              "w": 1420,
+              "h": 150
+            }
+          },
+          {
+            "item": "viz_3",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 90,
+              "w": 216,
+              "h": 130
+            }
+          },
+          {
+            "item": "viz_5",
+            "type": "block",
+            "position": {
+              "x": 256,
+              "y": 90,
+              "w": 216,
+              "h": 130
+            }
+          },
+          {
+            "item": "viz_7",
+            "type": "block",
+            "position": {
+              "x": 492,
+              "y": 90,
+              "w": 216,
+              "h": 130
+            }
+          },
+          {
+            "item": "viz_9",
+            "type": "block",
+            "position": {
+              "x": 728,
+              "y": 90,
+              "w": 216,
+              "h": 130
+            }
+          },
+          {
+            "item": "viz_11",
+            "type": "block",
+            "position": {
+              "x": 964,
+              "y": 90,
+              "w": 216,
+              "h": 130
+            }
+          },
+          {
+            "item": "viz_13",
+            "type": "block",
+            "position": {
+              "x": 1200,
+              "y": 90,
+              "w": 216,
+              "h": 130
+            }
+          },
+          {
+            "item": "viz_15",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 260,
+              "w": 560,
+              "h": 360
+            }
+          },
+          {
+            "item": "viz_17",
+            "type": "block",
+            "position": {
+              "x": 600,
+              "y": 260,
+              "w": 820,
+              "h": 360
+            }
+          },
+          {
+            "item": "viz_19",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 640,
+              "w": 700,
+              "h": 340
+            }
+          },
+          {
+            "item": "viz_21",
+            "type": "block",
+            "position": {
+              "x": 740,
+              "y": 640,
+              "w": 680,
+              "h": 340
+            }
+          },
+          {
+            "item": "viz_23",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 1000,
+              "w": 700,
+              "h": 380
+            }
+          },
+          {
+            "item": "viz_25",
+            "type": "block",
+            "position": {
+              "x": 740,
+              "y": 1000,
+              "w": 680,
+              "h": 380
+            }
+          },
+          {
+            "item": "viz_27",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 1400,
+              "w": 1400,
+              "h": 460
+            }
+          }
+        ]
+      }
+    },
+    "tabs": {
+      "items": [
+        {
+          "layoutId": "layout_1",
+          "label": "Översikt"
+        }
+      ]
+    }
+  }
+}
+]]></definition>
+  <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+]]></meta>
+</dashboard>

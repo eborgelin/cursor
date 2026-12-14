@@ -1,0 +1,897 @@
+<dashboard version="2" theme="dark">
+  <label>Incidenthantering</label>
+  <description>Ransomware på Socialförvaltningen: attackkedja, åtgärder, berörda system, indikatorer och NIS2-klockor.</description>
+  <definition><![CDATA[
+{
+  "title": "Incidenthantering (incidentansvarig) – INC-0412",
+  "description": "Ransomware på Socialförvaltningen: attackkedja, åtgärder, berörda system, indikatorer och NIS2-klockor.",
+  "dataSources": {
+    "ds_4": {
+      "type": "ds.search",
+      "name": "ds_4",
+      "options": {
+        "query": "| inputlookup nis2_demo_state | eval v=strftime(tonumber(t0), \"%d/%m %H:%M\") | fields v",
+        "enableSmartSources": true
+      }
+    },
+    "ds_6": {
+      "type": "ds.search",
+      "name": "ds_6",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:case case_id=INC-0412 status=Ny | head 1 | eval v=round(dwell_min/60) | fields v",
+        "enableSmartSources": true
+      }
+    },
+    "ds_8": {
+      "type": "ds.search",
+      "name": "ds_8",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:case case_id=INC-0412 | eval t0=`nis2_t0` | where phase=\"Begränsning\" | stats min(_time) as f first(t0) as t0 | eval v=round((f-t0)/60) | fields v",
+        "enableSmartSources": true
+      }
+    },
+    "ds_10": {
+      "type": "ds.search",
+      "name": "ds_10",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:fortigate dest_ip=\"198.51.100.77\" | stats sum(bytes_out) as b | eval gb=round(b/1024/1024/1024) | fields gb",
+        "enableSmartSources": true
+      }
+    },
+    "ds_12": {
+      "type": "ds.search",
+      "name": "ds_12",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:sysmon EventCode=11 action=renamed | stats sum(file_count) as v | fields v",
+        "enableSmartSources": true
+      }
+    },
+    "ds_14": {
+      "type": "ds.search",
+      "name": "ds_14",
+      "options": {
+        "query": "search `nis2_events` `nis2_ioc_filter` | eval system=coalesce(src, dest) | search system=\"SRV-*\" OR system=\"PC-*\" OR system=\"FW-*\" | stats dc(system) as v",
+        "enableSmartSources": true
+      }
+    },
+    "ds_18": {
+      "type": "ds.search",
+      "name": "ds_18",
+      "options": {
+        "query": "search `nis2_report_status` | where report_type=\"tidig_varning\" | fields Visning",
+        "enableSmartSources": true
+      }
+    },
+    "ds_20": {
+      "type": "ds.search",
+      "name": "ds_20",
+      "options": {
+        "query": "search `nis2_report_status` | where report_type=\"incidentanmalan\" | fields Visning",
+        "enableSmartSources": true
+      }
+    },
+    "ds_22": {
+      "type": "ds.search",
+      "name": "ds_22",
+      "options": {
+        "query": "search `nis2_report_status` | where report_type=\"slutrapport\" | fields Visning",
+        "enableSmartSources": true
+      }
+    },
+    "ds_24": {
+      "type": "ds.search",
+      "name": "ds_24",
+      "options": {
+        "query": "search `nis2_report_status` | where report_type=\"imy\" | fields Visning",
+        "enableSmartSources": true
+      }
+    },
+    "ds_26": {
+      "type": "ds.search",
+      "name": "ds_26",
+      "options": {
+        "query": "| inputlookup nis2_mitre_chain | eval t0=`nis2_t0`, off=tonumber(off), _time=t0+off, Tid=strftime(_time, \"%d/%m %H:%M\"), Relativt=`nis2_rel(off)` | sort 0 _time | table Tid Relativt phase tactic technique_id technique description data_source | rename phase as Fas tactic as Taktik technique_id as ID technique as Teknik description as Beskrivning data_source as Datakälla",
+        "enableSmartSources": true
+      }
+    },
+    "ds_28": {
+      "type": "ds.search",
+      "name": "ds_28",
+      "options": {
+        "query": "search `nis2_events` `nis2_ioc_filter` earliest=-3d@d | `nis2_friendly_source` | timechart span=1h count by Datakälla",
+        "enableSmartSources": true
+      }
+    },
+    "ds_30": {
+      "type": "ds.search",
+      "name": "ds_30",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:fortigate type=traffic src=SRV-FIL01 earliest=-3d@d | eval GB=bytes_out/1024/1024/1024 | eval Mål=if(dest_ip=\"198.51.100.77\",\"198.51.100.77 (exfiltrering)\",\"Övrig trafik\") | timechart span=1h sum(GB) by Mål",
+        "enableSmartSources": true
+      }
+    },
+    "ds_32": {
+      "type": "ds.search",
+      "name": "ds_32",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:case case_id=INC-0412 | eval t0=`nis2_t0`, off=_time-t0 | sort 0 _time | eval Tid=strftime(_time, \"%d/%m %H:%M\"), Relativt=`nis2_rel(off)` | table Tid Relativt phase action actor actor_role status | rename phase as Fas action as Åtgärd actor as Utförd_av actor_role as Roll status as Status",
+        "enableSmartSources": true
+      }
+    },
+    "ds_34": {
+      "type": "ds.search",
+      "name": "ds_34",
+      "options": {
+        "query": "search `nis2_events` `nis2_ioc_filter` | eval system=coalesce(src, dest) | search system=\"SRV-*\" OR system=\"PC-*\" OR system=\"FW-*\" | stats count as Händelser min(_time) as f max(_time) as l by system | lookup nis2_assets asset as system OUTPUT role criticality | eval \"Första\"=strftime(f, \"%d/%m %H:%M\"), Senaste=strftime(l, \"%d/%m %H:%M\") | sort f | table system role criticality \"Första\" Senaste Händelser | rename system as System role as Roll criticality as Kritikalitet",
+        "enableSmartSources": true
+      }
+    },
+    "ds_36": {
+      "type": "ds.search",
+      "name": "ds_36",
+      "options": {
+        "query": "| makeresults format=csv data=\"Typ,Indikator,Beskrivning,MITRE\nIP-adress,203.0.113.45,Angriparens inloggning (Entra ID och SSL-VPN),T1078 / T1133\nIP-adress,198.51.100.77,Mottagare av exfiltrerad data,T1567.002\nDomän,storvik-login.example,Falsk inloggningssida (nätfiske),T1566.002\nDomän,storvik-lon.example,Avsändardomän för nätfiske,T1566.002\nDomän,files-transfer.example,Extern molnlagring för exfiltrering,T1567.002\nFil,storlock.exe,Ransomware,T1486\nFil,rclone.exe,Verktyg för exfiltrering,T1567.002\nFil,AdFind.exe,Kartläggning av Active Directory,T1087.002\nFil,procdump64.exe,Dumpning av LSASS-minne,T1003.001\nKonto,adm-support2,Skapat av angriparen och tillagt i Domain Admins,T1136.002\nKonto,svc_backup,Tjänstekonto med knäckt lösenord (Kerberoasting),T1558.003\nFiländelse,.storlock,Krypterade filer,T1486\"\n| table Typ Indikator Beskrivning MITRE",
+        "enableSmartSources": true
+      }
+    },
+    "ds_38": {
+      "type": "ds.search",
+      "name": "ds_38",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:case | stats earliest(_time) as f latest(_time) as l latest(status) as Status first(severity) as Allvarlighet first(title) as Titel max(dwell_min) as mttd by case_id | eval \"MTTD (h)\"=round(mttd/60,1), Skapat=strftime(f, \"%d/%m\") | sort - f | table case_id Skapat Titel Allvarlighet Status \"MTTD (h)\" | rename case_id as Ärende",
+        "enableSmartSources": true
+      }
+    }
+  },
+  "visualizations": {
+    "viz_1": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## INC-0412 – Ransomware, Socialförvaltningen (SRV-FIL01/02)\nAllvarlighet: **Kritisk** · Klassning: **Betydande incident (NIS2 art. 23)** · Upptäckt av: Splunk-larm",
+        "fontSize": "default",
+        "fontColor": "#A0A8B8"
+      }
+    },
+    "viz_2": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#1E2128",
+        "strokeColor": "#3D4456",
+        "strokeWidth": 1,
+        "rx": 8
+      }
+    },
+    "viz_3": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "majorColor": "#5C9BD6"
+      },
+      "title": "Upptäckt (T0)",
+      "dataSources": {
+        "primary": "ds_4"
+      }
+    },
+    "viz_5": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "unit": "h",
+        "underLabel": "från nätfiske till larm",
+        "majorColor": "#D93F3C"
+      },
+      "title": "Dröjtid före upptäckt",
+      "dataSources": {
+        "primary": "ds_6"
+      }
+    },
+    "viz_7": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "unit": "min",
+        "underLabel": "efter larmet",
+        "majorColor": "#65A637"
+      },
+      "title": "Tid till isolering",
+      "dataSources": {
+        "primary": "ds_8"
+      }
+    },
+    "viz_9": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "unit": "GB",
+        "majorColor": "#D93F3C"
+      },
+      "title": "Exfiltrerad data",
+      "dataSources": {
+        "primary": "ds_10"
+      }
+    },
+    "viz_11": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "majorColor": "#D93F3C"
+      },
+      "title": "Krypterade filer",
+      "dataSources": {
+        "primary": "ds_12"
+      }
+    },
+    "viz_13": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "underLabel": "servrar och klienter",
+        "majorColor": "#F5A623"
+      },
+      "title": "Berörda system",
+      "dataSources": {
+        "primary": "ds_14"
+      }
+    },
+    "viz_15": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "#### Rapporteringsklockor enligt NIS2 art. 23 (räknas från T0)",
+        "fontSize": "default",
+        "fontColor": "#A0A8B8"
+      }
+    },
+    "viz_16": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#1E2128",
+        "strokeColor": "#3D4456",
+        "strokeWidth": 1,
+        "rx": 8
+      }
+    },
+    "viz_17": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "majorFontSize": 34,
+        "majorColor": "> majorValue | matchValue(majorColorConfig)"
+      },
+      "title": "Tidig varning (24 h)",
+      "context": {
+        "majorColorConfig": [
+          {
+            "match": "Skickad i tid",
+            "value": "#65A637"
+          },
+          {
+            "match": "Klar",
+            "value": "#65A637"
+          },
+          {
+            "match": "Försenad",
+            "value": "#D93F3C"
+          },
+          {
+            "match": "Skickad för sent",
+            "value": "#F58F39"
+          },
+          {
+            "match": "*",
+            "value": "#F5A623"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_18"
+      }
+    },
+    "viz_19": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "majorFontSize": 34,
+        "majorColor": "> majorValue | matchValue(majorColorConfig)"
+      },
+      "title": "Incidentanmälan (72 h)",
+      "context": {
+        "majorColorConfig": [
+          {
+            "match": "Skickad i tid",
+            "value": "#65A637"
+          },
+          {
+            "match": "Klar",
+            "value": "#65A637"
+          },
+          {
+            "match": "Försenad",
+            "value": "#D93F3C"
+          },
+          {
+            "match": "Skickad för sent",
+            "value": "#F58F39"
+          },
+          {
+            "match": "*",
+            "value": "#F5A623"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_20"
+      }
+    },
+    "viz_21": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "majorFontSize": 34,
+        "majorColor": "> majorValue | matchValue(majorColorConfig)"
+      },
+      "title": "Slutrapport (1 månad)",
+      "context": {
+        "majorColorConfig": [
+          {
+            "match": "Skickad i tid",
+            "value": "#65A637"
+          },
+          {
+            "match": "Klar",
+            "value": "#65A637"
+          },
+          {
+            "match": "Försenad",
+            "value": "#D93F3C"
+          },
+          {
+            "match": "Skickad för sent",
+            "value": "#F58F39"
+          },
+          {
+            "match": "*",
+            "value": "#F5A623"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_22"
+      }
+    },
+    "viz_23": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "majorFontSize": 34,
+        "majorColor": "> majorValue | matchValue(majorColorConfig)"
+      },
+      "title": "Personuppgiftsincident IMY (72 h)",
+      "context": {
+        "majorColorConfig": [
+          {
+            "match": "Skickad i tid",
+            "value": "#65A637"
+          },
+          {
+            "match": "Klar",
+            "value": "#65A637"
+          },
+          {
+            "match": "Försenad",
+            "value": "#D93F3C"
+          },
+          {
+            "match": "Skickad för sent",
+            "value": "#F58F39"
+          },
+          {
+            "match": "*",
+            "value": "#F5A623"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_24"
+      }
+    },
+    "viz_25": {
+      "type": "splunk.table",
+      "options": {
+        "count": 11,
+        "showRowNumbers": false,
+        "showInternalFields": false,
+        "columnFormat": {
+          "Tid": {
+            "width": 97
+          },
+          "Relativt": {
+            "width": 82
+          },
+          "Fas": {
+            "width": 145
+          },
+          "Taktik": {
+            "width": 136
+          },
+          "ID": {
+            "width": 87
+          },
+          "Teknik": {
+            "width": 223
+          },
+          "Beskrivning": {
+            "width": 417
+          },
+          "Datakälla": {
+            "width": 170
+          }
+        }
+      },
+      "title": "Attackkedja enligt MITRE ATT&CK",
+      "dataSources": {
+        "primary": "ds_26"
+      }
+    },
+    "viz_27": {
+      "type": "splunk.column",
+      "options": {
+        "legendDisplay": "top",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "stackMode": "stacked"
+      },
+      "title": "Angriparens aktivitet per datakälla (IOC-träffar per timme)",
+      "dataSources": {
+        "primary": "ds_28"
+      }
+    },
+    "viz_29": {
+      "type": "splunk.area",
+      "options": {
+        "legendDisplay": "top",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "seriesColorsByField": {
+          "198.51.100.77 (exfiltrering)": "#D93F3C",
+          "Övrig trafik": "#5C9BD6"
+        },
+        "stackMode": "stacked"
+      },
+      "title": "Utgående data från SRV-FIL01 (GB per timme)",
+      "dataSources": {
+        "primary": "ds_30"
+      }
+    },
+    "viz_31": {
+      "type": "splunk.table",
+      "options": {
+        "count": 15,
+        "showRowNumbers": false,
+        "showInternalFields": false,
+        "columnFormat": {
+          "Tid": {
+            "width": 97
+          },
+          "Relativt": {
+            "width": 82
+          },
+          "Fas": {
+            "width": 126
+          },
+          "Åtgärd": {
+            "width": 568
+          },
+          "Utförd_av": {
+            "width": 145
+          },
+          "Roll": {
+            "width": 174
+          },
+          "Status": {
+            "width": 165
+          }
+        }
+      },
+      "title": "Åtgärdslogg (incidentärende)",
+      "dataSources": {
+        "primary": "ds_32"
+      }
+    },
+    "viz_33": {
+      "type": "splunk.table",
+      "options": {
+        "count": 10,
+        "showRowNumbers": false,
+        "showInternalFields": false,
+        "columnFormat": {
+          "System": {
+            "width": 116
+          },
+          "Roll": {
+            "width": 164
+          },
+          "Kritikalitet": {
+            "width": 87,
+            "rowColors": "> table | seriesByName(\"Kritikalitet\") | matchValue(colorConfig0)"
+          },
+          "Första": {
+            "width": 96
+          },
+          "Senaste": {
+            "width": 96
+          },
+          "Händelser": {
+            "width": 77
+          }
+        }
+      },
+      "title": "Berörda system",
+      "context": {
+        "colorConfig0": [
+          {
+            "match": "Hög",
+            "value": "#D93F3C"
+          },
+          {
+            "match": "Medel",
+            "value": "#F5A623"
+          },
+          {
+            "match": "Låg",
+            "value": "#65A637"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_34"
+      }
+    },
+    "viz_35": {
+      "type": "splunk.table",
+      "options": {
+        "count": 12,
+        "showRowNumbers": false,
+        "showInternalFields": false,
+        "columnFormat": {
+          "Typ": {
+            "width": 136
+          },
+          "Indikator": {
+            "width": 291
+          },
+          "Beskrivning": {
+            "width": 777
+          },
+          "MITRE": {
+            "width": 155
+          }
+        }
+      },
+      "title": "Indikatorer (IOC) att dela med CERT-SE",
+      "dataSources": {
+        "primary": "ds_36"
+      }
+    },
+    "viz_37": {
+      "type": "splunk.table",
+      "options": {
+        "count": 6,
+        "showRowNumbers": false,
+        "showInternalFields": false,
+        "columnFormat": {
+          "Ärende": {
+            "width": 88
+          },
+          "Skapat": {
+            "width": 60
+          },
+          "Titel": {
+            "width": 264
+          },
+          "Allvarlighet": {
+            "width": 79,
+            "rowColors": "> table | seriesByName(\"Allvarlighet\") | matchValue(colorConfig0)"
+          },
+          "Status": {
+            "width": 102
+          },
+          "MTTD (h)": {
+            "width": 65
+          }
+        }
+      },
+      "title": "Incidentärenden senaste 14 dagarna",
+      "context": {
+        "colorConfig0": [
+          {
+            "match": "Kritisk",
+            "value": "#D93F3C"
+          },
+          {
+            "match": "Medel",
+            "value": "#F5A623"
+          },
+          {
+            "match": "Låg",
+            "value": "#5C9BD6"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_38"
+      }
+    }
+  },
+  "inputs": {},
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {
+            "earliest": "-15d@d",
+            "latest": "now"
+          }
+        }
+      }
+    }
+  },
+  "layout": {
+    "globalInputs": [],
+    "layoutDefinitions": {
+      "layout_1": {
+        "type": "absolute",
+        "options": {
+          "width": 1440,
+          "height": 3075,
+          "display": "auto-scale",
+          "backgroundColor": "#0F1117"
+        },
+        "structure": [
+          {
+            "item": "viz_1",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 10,
+              "w": 1400,
+              "h": 60
+            }
+          },
+          {
+            "item": "viz_2",
+            "type": "block",
+            "position": {
+              "x": 10,
+              "y": 80,
+              "w": 1420,
+              "h": 150
+            }
+          },
+          {
+            "item": "viz_3",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 90,
+              "w": 216,
+              "h": 130
+            }
+          },
+          {
+            "item": "viz_5",
+            "type": "block",
+            "position": {
+              "x": 256,
+              "y": 90,
+              "w": 216,
+              "h": 130
+            }
+          },
+          {
+            "item": "viz_7",
+            "type": "block",
+            "position": {
+              "x": 492,
+              "y": 90,
+              "w": 216,
+              "h": 130
+            }
+          },
+          {
+            "item": "viz_9",
+            "type": "block",
+            "position": {
+              "x": 728,
+              "y": 90,
+              "w": 216,
+              "h": 130
+            }
+          },
+          {
+            "item": "viz_11",
+            "type": "block",
+            "position": {
+              "x": 964,
+              "y": 90,
+              "w": 216,
+              "h": 130
+            }
+          },
+          {
+            "item": "viz_13",
+            "type": "block",
+            "position": {
+              "x": 1200,
+              "y": 90,
+              "w": 216,
+              "h": 130
+            }
+          },
+          {
+            "item": "viz_15",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 255,
+              "w": 1400,
+              "h": 30
+            }
+          },
+          {
+            "item": "viz_16",
+            "type": "block",
+            "position": {
+              "x": 10,
+              "y": 285,
+              "w": 1420,
+              "h": 120
+            }
+          },
+          {
+            "item": "viz_17",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 295,
+              "w": 335,
+              "h": 100
+            }
+          },
+          {
+            "item": "viz_19",
+            "type": "block",
+            "position": {
+              "x": 375,
+              "y": 295,
+              "w": 335,
+              "h": 100
+            }
+          },
+          {
+            "item": "viz_21",
+            "type": "block",
+            "position": {
+              "x": 730,
+              "y": 295,
+              "w": 335,
+              "h": 100
+            }
+          },
+          {
+            "item": "viz_23",
+            "type": "block",
+            "position": {
+              "x": 1085,
+              "y": 295,
+              "w": 335,
+              "h": 100
+            }
+          },
+          {
+            "item": "viz_25",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 425,
+              "w": 1400,
+              "h": 480
+            }
+          },
+          {
+            "item": "viz_27",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 925,
+              "w": 840,
+              "h": 340
+            }
+          },
+          {
+            "item": "viz_29",
+            "type": "block",
+            "position": {
+              "x": 880,
+              "y": 925,
+              "w": 540,
+              "h": 340
+            }
+          },
+          {
+            "item": "viz_31",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 1285,
+              "w": 1400,
+              "h": 790
+            }
+          },
+          {
+            "item": "viz_33",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 2095,
+              "w": 680,
+              "h": 460
+            }
+          },
+          {
+            "item": "viz_35",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 2575,
+              "w": 1400,
+              "h": 480
+            }
+          },
+          {
+            "item": "viz_37",
+            "type": "block",
+            "position": {
+              "x": 720,
+              "y": 2095,
+              "w": 700,
+              "h": 460
+            }
+          }
+        ]
+      }
+    },
+    "tabs": {
+      "items": [
+        {
+          "layoutId": "layout_1",
+          "label": "Översikt"
+        }
+      ]
+    }
+  }
+}
+]]></definition>
+  <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+]]></meta>
+</dashboard>

@@ -1,0 +1,605 @@
+<dashboard version="2" theme="light">
+  <label>Incidentrapport</label>
+  <description>Underlag för tidig varning, incidentanmälan och slutrapport enligt NIS2 art. 23. Exportera till PDF.</description>
+  <definition><![CDATA[
+{
+  "title": "NIS2-incidentrapport – INC-0412",
+  "description": "Underlag för tidig varning, incidentanmälan och slutrapport enligt NIS2 art. 23. Exportera till PDF.",
+  "dataSources": {
+    "ds_3": {
+      "type": "ds.search",
+      "name": "ds_3",
+      "options": {
+        "query": "| makeresults format=csv data=\"ordning,Fält,Värde\n1,Ärende,INC-0412\n2,Verksamhetsutövare,Storviks kommun\n3,Typ av incident,Ransomware med exfiltrering av data\n4,Upptäckt,-\n5,Initial åtkomst,-\n6,Misstänkt avsiktlig och olaglig handling,Ja\n7,Gränsöverskridande påverkan,Inga kända\n8,Berörda tjänster,Verksamhetssystem socialtjänst; filtjänster; e-tjänster (störda)\n9,Personuppgifter berörda,Ja (anmäld/anmäls till IMY)\n10,Aktuell status,-\" | eval t0=`nis2_t0` | join type=left ordning [search `nis2_events` sourcetype=nis2:case case_id=INC-0412 status=Ny | head 1 | eval ordning=5, ia=_time-dwell_min*60 | fields ordning ia] | join type=left ordning [search `nis2_events` sourcetype=nis2:case case_id=INC-0412 | head 1 | eval ordning=10 | fields ordning status] | eval Värde=case(ordning=4, strftime(t0, \"%Y-%m-%d %H:%M\"), ordning=5, strftime(ia, \"%Y-%m-%d %H:%M\"), ordning=10, status, true(), Värde) | sort ordning | table Fält Värde",
+        "enableSmartSources": true
+      }
+    },
+    "ds_7": {
+      "type": "ds.search",
+      "name": "ds_7",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:case case_id=INC-0412 status=Ny | head 1 | eval v=round(dwell_min/60) | fields v",
+        "enableSmartSources": true
+      }
+    },
+    "ds_9": {
+      "type": "ds.search",
+      "name": "ds_9",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:case case_id=INC-0412 | eval t0=`nis2_t0` | where phase=\"Begränsning\" | stats min(_time) as f first(t0) as t0 | eval v=round((f-t0)/60) | fields v",
+        "enableSmartSources": true
+      }
+    },
+    "ds_11": {
+      "type": "ds.search",
+      "name": "ds_11",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:fortigate dest_ip=\"198.51.100.77\" | stats sum(bytes_out) as b | eval gb=round(b/1024/1024/1024) | fields gb",
+        "enableSmartSources": true
+      }
+    },
+    "ds_13": {
+      "type": "ds.search",
+      "name": "ds_13",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:sysmon EventCode=11 action=renamed | stats sum(file_count) as v | fields v",
+        "enableSmartSources": true
+      }
+    },
+    "ds_15": {
+      "type": "ds.search",
+      "name": "ds_15",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:service service=\"Verksamhetssystem socialtjänst\" status=down | stats count as c | eval v=round(c*0.25,1) | fields v",
+        "enableSmartSources": true
+      }
+    },
+    "ds_17": {
+      "type": "ds.search",
+      "name": "ds_17",
+      "options": {
+        "query": "search `nis2_report_status` | table report_name mottagare Tidsfrist Läge Kvar Senast_uppdaterad innehall | rename report_name as Rapport mottagare as Mottagare Senast_uppdaterad as \"Senast uppdaterad\" innehall as Innehåll",
+        "enableSmartSources": true
+      }
+    },
+    "ds_19": {
+      "type": "ds.search",
+      "name": "ds_19",
+      "options": {
+        "query": "| inputlookup nis2_mitre_chain | eval t0=`nis2_t0`, off=tonumber(off), _time=t0+off, Typ=\"Angrepp\", Händelse=description, Fas=phase, Teknik=technique_id.\" \".technique, Källa=data_source | append [search `nis2_events` sourcetype=nis2:case case_id=INC-0412 | where phase IN (\"Upptäckt\",\"Bedömning\",\"Rapportering\",\"Krisledning\") OR match(action, \"isoleras|spärrade|åter i drift|återställda\") | eval t0=`nis2_t0`, off=_time-t0, Typ=\"Respons\", Händelse=action, Fas=phase, Teknik=\"\", Källa=actor_role] | sort 0 _time | eval Tid=strftime(_time, \"%d/%m %H:%M\"), Relativt=`nis2_rel(off)` | table Tid Relativt Typ Fas Händelse Källa",
+        "enableSmartSources": true
+      }
+    },
+    "ds_21": {
+      "type": "ds.search",
+      "name": "ds_21",
+      "options": {
+        "query": "search `nis2_events` sourcetype=nis2:service | stats count(eval(status=\"down\")) as down count(eval(status=\"degraded\")) as deg latest(status) as s by service essential_service rto_hours | where down>0 OR deg>0 | eval \"Nedtid (h)\"=round(down*0.25,1), \"Störning (h)\"=round(deg*0.25,1), Status=case(s=\"up\",\"I drift\", s=\"degraded\",\"Störd\", true(),\"Ur drift\"), \"Inom RTO\"=if(down*0.25<=rto_hours,\"Ja\",\"Nej\"), Samhällsviktig=if(essential_service=\"ja\",\"Ja\",\"Nej\") | table service Samhällsviktig \"Nedtid (h)\" \"Störning (h)\" rto_hours \"Inom RTO\" Status | rename service as Tjänst rto_hours as \"RTO (h)\"",
+        "enableSmartSources": true
+      }
+    },
+    "ds_23": {
+      "type": "ds.search",
+      "name": "ds_23",
+      "options": {
+        "query": "| inputlookup nis2_art21_controls where incident_gap=\"ja\" | table control_id control assessment planned_action owner due | rename control_id as Artikel control as Åtgärd assessment as \"Brist i incidenten\" planned_action as \"Planerad åtgärd\" owner as Ansvarig due as Klart",
+        "enableSmartSources": true
+      }
+    },
+    "ds_25": {
+      "type": "ds.search",
+      "name": "ds_25",
+      "options": {
+        "query": "| makeresults format=csv data=\"Typ,Indikator,Beskrivning,MITRE\nIP-adress,203.0.113.45,Angriparens inloggning (Entra ID och SSL-VPN),T1078 / T1133\nIP-adress,198.51.100.77,Mottagare av exfiltrerad data,T1567.002\nDomän,storvik-login.example,Falsk inloggningssida (nätfiske),T1566.002\nDomän,storvik-lon.example,Avsändardomän för nätfiske,T1566.002\nDomän,files-transfer.example,Extern molnlagring för exfiltrering,T1567.002\nFil,storlock.exe,Ransomware,T1486\nFil,rclone.exe,Verktyg för exfiltrering,T1567.002\nFil,AdFind.exe,Kartläggning av Active Directory,T1087.002\nFil,procdump64.exe,Dumpning av LSASS-minne,T1003.001\nKonto,adm-support2,Skapat av angriparen och tillagt i Domain Admins,T1136.002\nKonto,svc_backup,Tjänstekonto med knäckt lösenord (Kerberoasting),T1558.003\nFiländelse,.storlock,Krypterade filer,T1486\"\n| table Typ Indikator Beskrivning MITRE | fields - MITRE",
+        "enableSmartSources": true
+      }
+    }
+  },
+  "visualizations": {
+    "viz_1": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "# NIS2-incidentrapport – INC-0412\n**Storviks kommun** · Väsentlig verksamhetsutövare (offentlig förvaltning) · Klassning: **Betydande incident** · Rapportör: CISO · *Fiktivt demoscenario – syntetisk data*",
+        "fontSize": "default"
+      }
+    },
+    "viz_2": {
+      "type": "splunk.table",
+      "options": {
+        "count": 10,
+        "showRowNumbers": false,
+        "showInternalFields": false,
+        "columnFormat": {
+          "Fält": {
+            "width": 260
+          },
+          "Värde": {
+            "width": 380
+          }
+        }
+      },
+      "title": "1. Grunduppgifter",
+      "dataSources": {
+        "primary": "ds_3"
+      }
+    },
+    "viz_4": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "### 2. Sammanfattning\nKl. 02:14 natten till i går larmade Splunk om massomdöpning av filer på Socialförvaltningens filservrar. Angreppet började **42 timmar tidigare** med ett riktat nätfiske mot 37 medarbetare. En medarbetare lämnade ut sina inloggningsuppgifter och godkände en MFA-förfrågan efter upprepade push-notiser.\n\nAngriparen loggade in via SSL-VPN, som saknade MFA. Hen kartlade domänen, knäckte lösenordet till ett tjänstekonto (Kerberoasting) och rörde sig till sex servrar. Därefter stoppades backuptjänsten och skuggkopior raderades. **48 GB** kopierades ut och cirka **180 000 filer** krypterades.\n\nFilservrarna isolerades **25 minuter** efter larmet. Kontona spärrades och angriparens adresser blockerades. Återställning sker från immutabel backupkopia. Tidig varning skickades till CERT-SE inom 24 timmar.",
+        "fontSize": "default"
+      }
+    },
+    "viz_5": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#FFFFFF",
+        "strokeColor": "#E1E4EA",
+        "strokeWidth": 1,
+        "rx": 8
+      }
+    },
+    "viz_6": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "unit": "h",
+        "majorColor": "#C0392B"
+      },
+      "title": "Dröjtid före upptäckt",
+      "dataSources": {
+        "primary": "ds_7"
+      }
+    },
+    "viz_8": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "unit": "min",
+        "majorColor": "#2B9E44"
+      },
+      "title": "Tid till isolering",
+      "dataSources": {
+        "primary": "ds_9"
+      }
+    },
+    "viz_10": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "unit": "GB",
+        "majorColor": "#C0392B"
+      },
+      "title": "Exfiltrerad data",
+      "dataSources": {
+        "primary": "ds_11"
+      }
+    },
+    "viz_12": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "majorColor": "#C0392B"
+      },
+      "title": "Krypterade filer",
+      "dataSources": {
+        "primary": "ds_13"
+      }
+    },
+    "viz_14": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "unitPosition": "after",
+        "unit": "h",
+        "underLabel": "RTO 8 h",
+        "majorColor": "#D4820A"
+      },
+      "title": "Nedtid socialtjänstens system",
+      "dataSources": {
+        "primary": "ds_15"
+      }
+    },
+    "viz_16": {
+      "type": "splunk.table",
+      "options": {
+        "count": 10,
+        "showRowNumbers": false,
+        "showInternalFields": false,
+        "columnFormat": {
+          "Rapport": {
+            "width": 213
+          },
+          "Mottagare": {
+            "width": 116
+          },
+          "Tidsfrist": {
+            "width": 126
+          },
+          "Läge": {
+            "width": 116,
+            "rowColors": "> table | seriesByName(\"Läge\") | matchValue(colorConfig0)"
+          },
+          "Kvar": {
+            "width": 77
+          },
+          "Senast uppdaterad": {
+            "width": 136
+          },
+          "Innehåll": {
+            "width": 573
+          }
+        }
+      },
+      "title": "3. Rapportering enligt NIS2 art. 23 och GDPR art. 33",
+      "context": {
+        "colorConfig0": [
+          {
+            "match": "Klar",
+            "value": "#2B9E44"
+          },
+          {
+            "match": "Skickad i tid",
+            "value": "#2B9E44"
+          },
+          {
+            "match": "Skickad för sent",
+            "value": "#C05C00"
+          },
+          {
+            "match": "Försenad",
+            "value": "#C0392B"
+          },
+          {
+            "match": "Pågår",
+            "value": "#D4820A"
+          },
+          {
+            "match": "Planerad",
+            "value": "#2066C0"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_17"
+      }
+    },
+    "viz_18": {
+      "type": "splunk.table",
+      "options": {
+        "count": 25,
+        "showRowNumbers": false,
+        "showInternalFields": false,
+        "columnFormat": {
+          "Tid": {
+            "width": 106
+          },
+          "Relativt": {
+            "width": 87
+          },
+          "Typ": {
+            "width": 87,
+            "rowColors": "> table | seriesByName(\"Typ\") | matchValue(colorConfig0)"
+          },
+          "Fas": {
+            "width": 165
+          },
+          "Händelse": {
+            "width": 680
+          },
+          "Källa": {
+            "width": 233
+          }
+        }
+      },
+      "title": "4. Tidslinje",
+      "context": {
+        "colorConfig0": [
+          {
+            "match": "Angrepp",
+            "value": "#C0392B"
+          },
+          {
+            "match": "Respons",
+            "value": "#2B9E44"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_19"
+      }
+    },
+    "viz_20": {
+      "type": "splunk.table",
+      "options": {
+        "count": 10,
+        "showRowNumbers": false,
+        "showInternalFields": false,
+        "columnFormat": {
+          "Inom RTO": {
+            "rowColors": "> table | seriesByName(\"Inom RTO\") | matchValue(colorConfig0)"
+          }
+        }
+      },
+      "title": "5. Påverkan på kommunens tjänster",
+      "context": {
+        "colorConfig0": [
+          {
+            "match": "Ja",
+            "value": "#2B9E44"
+          },
+          {
+            "match": "Nej",
+            "value": "#C0392B"
+          }
+        ]
+      },
+      "dataSources": {
+        "primary": "ds_21"
+      }
+    },
+    "viz_22": {
+      "type": "splunk.table",
+      "options": {
+        "count": 8,
+        "showRowNumbers": false,
+        "showInternalFields": false,
+        "columnFormat": {
+          "Artikel": {
+            "width": 68
+          },
+          "Åtgärd": {
+            "width": 194
+          },
+          "Brist i incidenten": {
+            "width": 466
+          },
+          "Planerad åtgärd": {
+            "width": 408
+          },
+          "Ansvarig": {
+            "width": 136
+          },
+          "Klart": {
+            "width": 87
+          }
+        }
+      },
+      "title": "6. Grundorsak och brister kopplade till NIS2 art. 21",
+      "dataSources": {
+        "primary": "ds_23"
+      }
+    },
+    "viz_24": {
+      "type": "splunk.table",
+      "options": {
+        "count": 12,
+        "showRowNumbers": false,
+        "showInternalFields": false,
+        "columnFormat": {
+          "Typ": {
+            "width": 110
+          },
+          "Indikator": {
+            "width": 200
+          },
+          "Beskrivning": {
+            "width": 330
+          }
+        }
+      },
+      "title": "7. Indikatorer (IOC)",
+      "dataSources": {
+        "primary": "ds_25"
+      }
+    },
+    "viz_26": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "### 8. Lärdomar\n- **Detektion fungerade, triage gjorde det inte.** Ett EDR-larm om LSASS-åtkomst 28 h före krypteringen hanterades aldrig.\n- **MFA på alla externa ingångar.** VPN utan MFA gjorde stulna lösenord direkt användbara.\n- **Skydda backupen.** Den immutabla kopian räddade återställningen. Backupservern saknade EDR och var opatchad.\n- **Patcha internetexponerade system inom 7 dagar.** VPN och backup låg långt utanför SLA.\n- **Öva rapporteringen.** Tidig varning gick i tid tack vare färdiga mallar och data i Splunk.\n\n*Rapportmall baserad på NIS2 art. 23. Verifiera innehåll och mottagare mot CERT-SE:s och tillsynsmyndighetens aktuella anvisningar.*",
+        "fontSize": "default"
+      }
+    }
+  },
+  "inputs": {},
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {
+            "earliest": "-15d@d",
+            "latest": "now"
+          }
+        }
+      }
+    }
+  },
+  "layout": {
+    "globalInputs": [],
+    "layoutDefinitions": {
+      "layout_1": {
+        "type": "absolute",
+        "options": {
+          "width": 1440,
+          "height": 3130,
+          "display": "auto-scale",
+          "backgroundColor": "#F2F4F7"
+        },
+        "structure": [
+          {
+            "item": "viz_1",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 10,
+              "w": 1400,
+              "h": 90
+            }
+          },
+          {
+            "item": "viz_2",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 110,
+              "w": 680,
+              "h": 460
+            }
+          },
+          {
+            "item": "viz_4",
+            "type": "block",
+            "position": {
+              "x": 720,
+              "y": 110,
+              "w": 700,
+              "h": 460
+            }
+          },
+          {
+            "item": "viz_5",
+            "type": "block",
+            "position": {
+              "x": 10,
+              "y": 590,
+              "w": 1420,
+              "h": 130
+            }
+          },
+          {
+            "item": "viz_6",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 600,
+              "w": 264,
+              "h": 110
+            }
+          },
+          {
+            "item": "viz_8",
+            "type": "block",
+            "position": {
+              "x": 304,
+              "y": 600,
+              "w": 264,
+              "h": 110
+            }
+          },
+          {
+            "item": "viz_10",
+            "type": "block",
+            "position": {
+              "x": 588,
+              "y": 600,
+              "w": 264,
+              "h": 110
+            }
+          },
+          {
+            "item": "viz_12",
+            "type": "block",
+            "position": {
+              "x": 872,
+              "y": 600,
+              "w": 264,
+              "h": 110
+            }
+          },
+          {
+            "item": "viz_14",
+            "type": "block",
+            "position": {
+              "x": 1156,
+              "y": 600,
+              "w": 264,
+              "h": 110
+            }
+          },
+          {
+            "item": "viz_16",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 750,
+              "w": 1400,
+              "h": 340
+            }
+          },
+          {
+            "item": "viz_18",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 1110,
+              "w": 1400,
+              "h": 820
+            }
+          },
+          {
+            "item": "viz_20",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 1950,
+              "w": 1400,
+              "h": 220
+            }
+          },
+          {
+            "item": "viz_22",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 2190,
+              "w": 1400,
+              "h": 420
+            }
+          },
+          {
+            "item": "viz_24",
+            "type": "block",
+            "position": {
+              "x": 20,
+              "y": 2630,
+              "w": 680,
+              "h": 480
+            }
+          },
+          {
+            "item": "viz_26",
+            "type": "block",
+            "position": {
+              "x": 720,
+              "y": 2630,
+              "w": 700,
+              "h": 480
+            }
+          }
+        ]
+      }
+    },
+    "tabs": {
+      "items": [
+        {
+          "layoutId": "layout_1",
+          "label": "Översikt"
+        }
+      ]
+    }
+  }
+}
+]]></definition>
+  <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+]]></meta>
+</dashboard>

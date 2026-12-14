@@ -1,0 +1,15 @@
+supplier,service,criticality,nis2_clause,last_review,risk_class,incident_notification_sla
+VerksamhetsData AB,Verksamhetssystem socialtjänst,Hög,nej,2025-03-11,Hög,48 h
+Nordic Backup AB,Backup och immutabel kopia,Hög,ja,2026-02-02,Medel,24 h
+NätSäkerhet AB,"Brandvägg, VPN och nätverksdrift",Hög,ja,2026-05-20,Medel,24 h
+VattenAutomation AB,SCADA dricksvatten,Hög,nej,2024-11-08,Hög,Ej avtalat
+Webbpartner Norr AB,E-tjänsteportalen,Hög,ja,2026-01-15,Låg,24 h
+EkonomiMoln AB,Ekonomisystem (SaaS),Medel,ja,2025-09-30,Låg,72 h
+LönePartner AB,Lön och HR (SaaS),Medel,nej,2025-06-12,Medel,Ej avtalat
+EduSystem AB,Skolplattformen,Medel,nej,2025-08-21,Medel,72 h
+Microsoft,Microsoft 365 och Entra ID,Hög,ja,2026-04-01,Låg,Enligt DPA
+TrygghetsTeknik AB,Trygghetslarm (vård och omsorg),Hög,nej,2024-10-02,Hög,Ej avtalat
+PrintService AB,Utskriftstjänst,Låg,nej,2023-12-01,Låg,Ej avtalat
+Kommunal IT-drift Region,Stadsnät och fiber,Hög,ja,2026-03-10,Låg,24 h
+GIS-Konsult AB,GIS-tjänster,Låg,nej,2024-05-05,Låg,Ej avtalat
+SOC-partner AB,Extern SOC (dagtid),Hög,ja,2026-06-01,Låg,4 h

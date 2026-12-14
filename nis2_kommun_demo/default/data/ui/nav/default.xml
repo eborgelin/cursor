@@ -1,0 +1,29 @@
+<nav search_view="search" color="#0B3D91">
+  <view name="nis2_start" default="true" />
+  <view name="nis2_ledning" />
+  <view name="nis2_itdrift" />
+  <view name="nis2_incident" />
+  <view name="nis2_rapport" />
+  <collection label="Detektioner">
+    <saved name="NIS2 Larm - Massomdöpning av filer (ransomware)" />
+    <saved name="NIS2 Larm - MFA-trötthet (push-bombning)" />
+    <saved name="NIS2 Larm - Lyckad inloggning med hög risk från utlandet" />
+    <saved name="NIS2 Larm - Ny inkorgsregel från extern IP" />
+    <saved name="NIS2 Larm - VPN-inloggning utan MFA från utlandet" />
+    <saved name="NIS2 Larm - Kerberoasting (RC4-tjänstebiljetter)" />
+    <saved name="NIS2 Larm - Nytt konto i Domain Admins" />
+    <saved name="NIS2 Larm - Backup stoppad eller skuggkopior raderade" />
+    <saved name="NIS2 Larm - Avvikande utgående datavolym" />
+    <saved name="NIS2 Larm - Ohanterat EDR-larm äldre än 1 timme" />
+  </collection>
+  <collection label="Rapporter">
+    <saved name="NIS2 Rapport - Efterlevnad artikel 21" />
+    <saved name="NIS2 Rapport - Sårbarheter utanför SLA" />
+    <saved name="NIS2 Rapport - Rapporteringsstatus INC-0412" />
+  </collection>
+  <collection label="Demokontroll">
+    <saved name="NIS2 Demo - Ladda demodata" />
+    <saved name="NIS2 Demo - Status för demodata" />
+  </collection>
+  <view name="search" />
+</nav>

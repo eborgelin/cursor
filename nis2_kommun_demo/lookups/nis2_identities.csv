@@ -1,0 +1,446 @@
+user,full_name,department,dept_code,title,account_type,privileged,mfa_enrolled,training_completed
+per.olsson,Per Olsson,Kommunledningsförvaltningen,KLF,Registrator,person,nej,ja,ja
+fredrik.sandberg,Fredrik Sandberg,Kommunledningsförvaltningen,KLF,Kommunsekreterare,person,nej,ja,ja
+linnea.gustafsson,Linnea Gustafsson,Kommunledningsförvaltningen,KLF,Utredare,person,nej,ja,ja
+anna.jansson,Anna Jansson,Kommunledningsförvaltningen,KLF,Kommunikatör,person,nej,ja,ja
+henrik.hosseini,Henrik Hosseini,Kommunledningsförvaltningen,KLF,Utredare,person,nej,ja,ja
+tobias.oberg,Tobias Öberg,Kommunledningsförvaltningen,KLF,HR-specialist,person,nej,ja,nej
+ingrid.berg,Ingrid Berg,Kommunledningsförvaltningen,KLF,Utredare,person,nej,ja,ja
+lars.olsson,Lars Olsson,Kommunledningsförvaltningen,KLF,Utredare,person,nej,nej,ja
+sara.johansson,Sara Johansson,Kommunledningsförvaltningen,KLF,Ekonom,person,nej,ja,ja
+anna.hosseini,Anna Hosseini,Kommunledningsförvaltningen,KLF,Registrator,person,nej,ja,nej
+oskar.eriksson,Oskar Eriksson,Kommunledningsförvaltningen,KLF,Ekonom,person,nej,ja,ja
+amira.oberg,Amira Öberg,Kommunledningsförvaltningen,KLF,Registrator,person,nej,ja,ja
+linnea.oberg,Linnea Öberg,Kommunledningsförvaltningen,KLF,HR-specialist,person,nej,ja,ja
+per.larsson,Per Larsson,Kommunledningsförvaltningen,KLF,Kommunsekreterare,person,nej,ja,ja
+henrik.lundgren,Henrik Lundgren,Kommunledningsförvaltningen,KLF,Kommunsekreterare,person,nej,ja,nej
+fredrik.eriksson,Fredrik Eriksson,Kommunledningsförvaltningen,KLF,Registrator,person,nej,nej,ja
+emma.svensson,Emma Svensson,Kommunledningsförvaltningen,KLF,Utredare,person,nej,ja,ja
+maria.ekstrom,Maria Ekström,Kommunledningsförvaltningen,KLF,Utredare,person,nej,ja,ja
+mehmet.gustafsson,Mehmet Gustafsson,Kommunledningsförvaltningen,KLF,Registrator,person,nej,ja,ja
+per.strand,Per Strand,Kommunledningsförvaltningen,KLF,Kommunsekreterare,person,nej,ja,ja
+helena.pettersson,Helena Pettersson,Kommunledningsförvaltningen,KLF,Ekonom,person,nej,ja,ja
+daniel.engstrom,Daniel Engström,Kommunledningsförvaltningen,KLF,Kommunsekreterare,person,nej,ja,ja
+patrik.ali,Patrik Ali,Kommunledningsförvaltningen,KLF,Registrator,person,nej,ja,ja
+ebba.nilsson,Ebba Nilsson,Kommunledningsförvaltningen,KLF,Registrator,person,nej,ja,nej
+mikael.karlsson,Mikael Karlsson,Kommunledningsförvaltningen,KLF,Registrator,person,nej,ja,ja
+fatima.hedlund,Fatima Hedlund,Kommunledningsförvaltningen,KLF,HR-specialist,person,nej,ja,ja
+oskar.pettersson,Oskar Pettersson,Kommunledningsförvaltningen,KLF,Registrator,person,nej,ja,ja
+cecilia.lindberg,Cecilia Lindberg,Kommunledningsförvaltningen,KLF,Kommunsekreterare,person,nej,ja,ja
+magnus.svensson,Magnus Svensson,Kommunledningsförvaltningen,KLF,Kommunsekreterare,person,nej,ja,ja
+henrik.engstrom,Henrik Engström,Kommunledningsförvaltningen,KLF,HR-specialist,person,nej,ja,ja
+ali.lundgren,Ali Lundgren,Kommunledningsförvaltningen,KLF,Kommunsekreterare,person,nej,ja,ja
+jonas.lindqvist,Jonas Lindqvist,Kommunledningsförvaltningen,KLF,HR-specialist,person,nej,ja,ja
+karin.sandberg,Karin Sandberg,Kommunledningsförvaltningen,KLF,Kommunikatör,person,nej,ja,ja
+lars.eriksson,Lars Eriksson,Kommunledningsförvaltningen,KLF,Ekonom,person,nej,ja,ja
+karin.nystrom,Karin Nyström,Kommunledningsförvaltningen,KLF,Registrator,person,nej,ja,ja
+klara.ali,Klara Ali,Kommunledningsförvaltningen,KLF,Utredare,person,nej,ja,nej
+helena.ekstrom,Helena Ekström,Kommunledningsförvaltningen,KLF,HR-specialist,person,nej,ja,ja
+anders.engstrom,Anders Engström,Kommunledningsförvaltningen,KLF,Registrator,person,nej,ja,ja
+patrik.pettersson,Patrik Pettersson,Kommunledningsförvaltningen,KLF,Registrator,person,nej,ja,ja
+lars.sjoberg,Lars Sjöberg,Kommunledningsförvaltningen,KLF,Registrator,person,nej,ja,ja
+oskar.karlsson,Oskar Karlsson,IT-avdelningen,ITA,Systemförvaltare,person,nej,ja,ja
+ida.bengtsson,Ida Bengtsson,IT-avdelningen,ITA,Systemtekniker,person,ja,ja,ja
+mats.strand,Mats Strand,IT-avdelningen,ITA,Systemförvaltare,person,nej,ja,ja
+elin.lindberg,Elin Lindberg,IT-avdelningen,ITA,Systemförvaltare,person,ja,ja,ja
+cecilia.sjoberg,Cecilia Sjöberg,IT-avdelningen,ITA,IT-support,person,ja,ja,ja
+klara.larsson,Klara Larsson,IT-avdelningen,ITA,Systemtekniker,person,ja,ja,ja
+tobias.hosseini,Tobias Hosseini,IT-avdelningen,ITA,IT-support,person,ja,ja,ja
+johan.sjoberg,Johan Sjöberg,IT-avdelningen,ITA,Systemtekniker,person,ja,ja,ja
+linnea.persson,Linnea Persson,IT-avdelningen,ITA,Systemtekniker,person,nej,ja,ja
+maria.lindberg,Maria Lindberg,IT-avdelningen,ITA,Nätverkstekniker,person,nej,ja,ja
+josefin.yilmaz,Josefin Yilmaz,IT-avdelningen,ITA,Systemtekniker,person,ja,ja,ja
+mikael.hedlund,Mikael Hedlund,IT-avdelningen,ITA,Systemtekniker,person,nej,ja,ja
+jonas.eriksson,Jonas Eriksson,IT-avdelningen,ITA,Nätverkstekniker,person,nej,ja,ja
+magnus.hansson,Magnus Hansson,IT-avdelningen,ITA,Nätverkstekniker,person,nej,ja,ja
+emma.yilmaz,Emma Yilmaz,IT-avdelningen,ITA,Systemtekniker,person,ja,ja,ja
+ali.andersson,Ali Andersson,IT-avdelningen,ITA,Systemförvaltare,person,nej,ja,ja
+eva.lindqvist,Eva Lindqvist,Socialförvaltningen,SOF,Handläggare,person,nej,ja,nej
+fatima.lundgren,Fatima Lundgren,Socialförvaltningen,SOF,Familjebehandlare,person,nej,ja,ja
+ali.jansson,Ali Jansson,Socialförvaltningen,SOF,Handläggare,person,nej,nej,ja
+sofia.holm,Sofia Holm,Socialförvaltningen,SOF,Biståndshandläggare,person,nej,ja,ja
+malin.bengtsson,Malin Bengtsson,Socialförvaltningen,SOF,Socialsekreterare,person,nej,ja,ja
+helena.holm,Helena Holm,Socialförvaltningen,SOF,Familjebehandlare,person,nej,ja,nej
+jesper.lindberg,Jesper Lindberg,Socialförvaltningen,SOF,Enhetschef,person,nej,nej,nej
+niklas.pettersson,Niklas Pettersson,Socialförvaltningen,SOF,Socialsekreterare,person,nej,ja,nej
+klara.holm,Klara Holm,Socialförvaltningen,SOF,Handläggare,person,nej,ja,ja
+fatima.yilmaz,Fatima Yilmaz,Socialförvaltningen,SOF,Biståndshandläggare,person,nej,ja,ja
+ali.forsberg,Ali Forsberg,Socialförvaltningen,SOF,Biståndshandläggare,person,nej,nej,ja
+klara.berg,Klara Berg,Socialförvaltningen,SOF,Socialsekreterare,person,nej,ja,ja
+sara.ali,Sara Ali,Socialförvaltningen,SOF,Handläggare,person,nej,ja,nej
+patrik.ekstrom,Patrik Ekström,Socialförvaltningen,SOF,Socialsekreterare,person,nej,ja,ja
+amira.lindqvist,Amira Lindqvist,Socialförvaltningen,SOF,Handläggare,person,nej,nej,ja
+lars.bengtsson,Lars Bengtsson,Socialförvaltningen,SOF,Handläggare,person,nej,ja,nej
+klara.jansson,Klara Jansson,Socialförvaltningen,SOF,Socialsekreterare,person,nej,ja,nej
+anders.sjoberg,Anders Sjöberg,Socialförvaltningen,SOF,Handläggare,person,nej,ja,ja
+daniel.yilmaz,Daniel Yilmaz,Socialförvaltningen,SOF,Enhetschef,person,nej,ja,ja
+erik.hedlund,Erik Hedlund,Socialförvaltningen,SOF,Biståndshandläggare,person,nej,ja,nej
+mehmet.svensson,Mehmet Svensson,Socialförvaltningen,SOF,Socialsekreterare,person,nej,nej,nej
+nora.holm,Nora Holm,Socialförvaltningen,SOF,Handläggare,person,nej,ja,nej
+gustav.ali,Gustav Ali,Socialförvaltningen,SOF,Handläggare,person,nej,ja,nej
+amira.dahl,Amira Dahl,Socialförvaltningen,SOF,Socialsekreterare,person,nej,ja,ja
+ali.engstrom,Ali Engström,Socialförvaltningen,SOF,Enhetschef,person,nej,ja,nej
+niklas.lindqvist,Niklas Lindqvist,Socialförvaltningen,SOF,Familjebehandlare,person,nej,nej,ja
+sara.gustafsson,Sara Gustafsson,Socialförvaltningen,SOF,Enhetschef,person,nej,ja,nej
+lars.forsberg,Lars Forsberg,Socialförvaltningen,SOF,Biståndshandläggare,person,nej,nej,nej
+viktor.dahl,Viktor Dahl,Socialförvaltningen,SOF,Handläggare,person,nej,ja,ja
+fatima.ali,Fatima Ali,Socialförvaltningen,SOF,Enhetschef,person,nej,ja,ja
+emma.hedlund,Emma Hedlund,Socialförvaltningen,SOF,Socialsekreterare,person,nej,ja,ja
+per.oberg,Per Öberg,Socialförvaltningen,SOF,Familjebehandlare,person,nej,ja,ja
+oskar.nystrom,Oskar Nyström,Socialförvaltningen,SOF,Biståndshandläggare,person,nej,nej,ja
+sofia.jonsson,Sofia Jonsson,Socialförvaltningen,SOF,Enhetschef,person,nej,ja,nej
+malin.forsberg,Malin Forsberg,Socialförvaltningen,SOF,Handläggare,person,nej,ja,ja
+ahmed.jonsson,Ahmed Jonsson,Socialförvaltningen,SOF,Handläggare,person,nej,nej,nej
+per.dahl,Per Dahl,Socialförvaltningen,SOF,Familjebehandlare,person,nej,nej,ja
+per.nystrom,Per Nyström,Socialförvaltningen,SOF,Biståndshandläggare,person,nej,ja,ja
+cecilia.ekstrom,Cecilia Ekström,Socialförvaltningen,SOF,Handläggare,person,nej,ja,nej
+mats.jansson,Mats Jansson,Socialförvaltningen,SOF,Handläggare,person,nej,ja,ja
+patrik.aberg,Patrik Åberg,Socialförvaltningen,SOF,Socialsekreterare,person,nej,ja,nej
+ebba.hosseini,Ebba Hosseini,Socialförvaltningen,SOF,Socialsekreterare,person,nej,ja,ja
+anna.karlsson,Anna Karlsson,Socialförvaltningen,SOF,Enhetschef,person,nej,ja,nej
+sara.aberg,Sara Åberg,Socialförvaltningen,SOF,Enhetschef,person,nej,ja,nej
+mehmet.ekstrom,Mehmet Ekström,Socialförvaltningen,SOF,Handläggare,person,nej,ja,nej
+gustav.andersson,Gustav Andersson,Socialförvaltningen,SOF,Socialsekreterare,person,nej,ja,ja
+ahmed.jansson,Ahmed Jansson,Socialförvaltningen,SOF,Handläggare,person,nej,ja,ja
+cecilia.hosseini,Cecilia Hosseini,Socialförvaltningen,SOF,Biståndshandläggare,person,nej,ja,nej
+mikael.lindqvist,Mikael Lindqvist,Socialförvaltningen,SOF,Handläggare,person,nej,ja,nej
+mikael.jansson,Mikael Jansson,Socialförvaltningen,SOF,Handläggare,person,nej,nej,nej
+johan.sandberg,Johan Sandberg,Socialförvaltningen,SOF,Familjebehandlare,person,nej,ja,ja
+fatima.nilsson,Fatima Nilsson,Socialförvaltningen,SOF,Enhetschef,person,nej,ja,ja
+viktor.larsson,Viktor Larsson,Socialförvaltningen,SOF,Biståndshandläggare,person,nej,ja,nej
+magnus.karlsson,Magnus Karlsson,Socialförvaltningen,SOF,Socialsekreterare,person,nej,ja,ja
+tobias.eriksson,Tobias Eriksson,Socialförvaltningen,SOF,Socialsekreterare,person,nej,nej,nej
+jesper.pettersson,Jesper Pettersson,Socialförvaltningen,SOF,Handläggare,person,nej,ja,ja
+hanna.jonsson,Hanna Jonsson,Socialförvaltningen,SOF,Handläggare,person,nej,nej,nej
+mikael.nystrom,Mikael Nyström,Socialförvaltningen,SOF,Socialsekreterare,person,nej,ja,ja
+elin.jonsson,Elin Jonsson,Socialförvaltningen,SOF,Enhetschef,person,nej,ja,ja
+oskar.johansson,Oskar Johansson,Socialförvaltningen,SOF,Handläggare,person,nej,nej,ja
+gustav.lindqvist,Gustav Lindqvist,Socialförvaltningen,SOF,Biståndshandläggare,person,nej,ja,ja
+frida.persson,Frida Persson,Socialförvaltningen,SOF,Enhetschef,person,nej,ja,ja
+sara.strand,Sara Strand,Socialförvaltningen,SOF,Biståndshandläggare,person,nej,nej,nej
+ingrid.nilsson,Ingrid Nilsson,Socialförvaltningen,SOF,Enhetschef,person,nej,ja,ja
+frida.sandberg,Frida Sandberg,Socialförvaltningen,SOF,Socialsekreterare,person,nej,ja,nej
+ahmed.gustafsson,Ahmed Gustafsson,Socialförvaltningen,SOF,Enhetschef,person,nej,nej,nej
+fatima.olsson,Fatima Olsson,Socialförvaltningen,SOF,Enhetschef,person,nej,ja,ja
+oskar.oberg,Oskar Öberg,Socialförvaltningen,SOF,Biståndshandläggare,person,nej,ja,nej
+elin.svensson,Elin Svensson,Socialförvaltningen,SOF,Socialsekreterare,person,nej,ja,nej
+jonas.sandberg,Jonas Sandberg,Socialförvaltningen,SOF,Biståndshandläggare,person,nej,ja,nej
+viktor.karlsson,Viktor Karlsson,Socialförvaltningen,SOF,Enhetschef,person,nej,ja,nej
+elin.jansson,Elin Jansson,Socialförvaltningen,SOF,Biståndshandläggare,person,nej,ja,ja
+amira.nystrom,Amira Nyström,Socialförvaltningen,SOF,Handläggare,person,nej,nej,ja
+fredrik.larsson,Fredrik Larsson,Socialförvaltningen,SOF,Enhetschef,person,nej,ja,ja
+sara.hansson,Sara Hansson,Socialförvaltningen,SOF,Handläggare,person,nej,ja,ja
+linnea.aberg,Linnea Åberg,Socialförvaltningen,SOF,Handläggare,person,nej,nej,ja
+tobias.dahl,Tobias Dahl,Socialförvaltningen,SOF,Handläggare,person,nej,ja,ja
+amira.karlsson,Amira Karlsson,Socialförvaltningen,SOF,Enhetschef,person,nej,ja,ja
+ebba.hansson,Ebba Hansson,Socialförvaltningen,SOF,Familjebehandlare,person,nej,ja,ja
+mikael.forsberg,Mikael Forsberg,Socialförvaltningen,SOF,Biståndshandläggare,person,nej,nej,ja
+elin.persson,Elin Persson,Barn- och utbildningsförvaltningen,BUF,Lärare,person,nej,ja,ja
+tobias.olsson,Tobias Olsson,Barn- och utbildningsförvaltningen,BUF,Förskollärare,person,nej,ja,ja
+magnus.ali,Magnus Ali,Barn- och utbildningsförvaltningen,BUF,Förskollärare,person,nej,ja,ja
+mehmet.engstrom,Mehmet Engström,Barn- och utbildningsförvaltningen,BUF,Förskollärare,person,nej,ja,ja
+viktor.svensson,Viktor Svensson,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,ja,ja
+henrik.svensson,Henrik Svensson,Barn- och utbildningsförvaltningen,BUF,Förskollärare,person,nej,ja,ja
+ida.hansson,Ida Hansson,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,ja,ja
+ida.persson,Ida Persson,Barn- och utbildningsförvaltningen,BUF,Rektor,person,nej,ja,nej
+fredrik.johansson,Fredrik Johansson,Barn- och utbildningsförvaltningen,BUF,Förskollärare,person,nej,ja,ja
+hanna.sandberg,Hanna Sandberg,Barn- och utbildningsförvaltningen,BUF,Rektor,person,nej,ja,ja
+lars.lindberg,Lars Lindberg,Barn- och utbildningsförvaltningen,BUF,Rektor,person,nej,nej,ja
+lars.gustafsson,Lars Gustafsson,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,nej,ja
+ali.larsson,Ali Larsson,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,ja,ja
+ebba.wikstrom,Ebba Wikström,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,ja,ja
+amira.strand,Amira Strand,Barn- och utbildningsförvaltningen,BUF,Lärare,person,nej,ja,ja
+lena.holm,Lena Holm,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,ja,ja
+malin.wikstrom,Malin Wikström,Barn- och utbildningsförvaltningen,BUF,Rektor,person,nej,ja,nej
+maria.ali,Maria Ali,Barn- och utbildningsförvaltningen,BUF,Förskollärare,person,nej,ja,ja
+anders.hedlund,Anders Hedlund,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,ja,nej
+ahmed.larsson,Ahmed Larsson,Barn- och utbildningsförvaltningen,BUF,Lärare,person,nej,ja,nej
+elin.pettersson,Elin Pettersson,Barn- och utbildningsförvaltningen,BUF,Rektor,person,nej,ja,ja
+ida.ekstrom,Ida Ekström,Barn- och utbildningsförvaltningen,BUF,Rektor,person,nej,ja,nej
+jesper.andersson,Jesper Andersson,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,nej,ja
+viktor.gustafsson,Viktor Gustafsson,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,ja,ja
+malin.hosseini,Malin Hosseini,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,ja,ja
+lars.hosseini,Lars Hosseini,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,ja,ja
+hanna.bengtsson,Hanna Bengtsson,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,nej,ja
+fatima.andersson,Fatima Andersson,Barn- och utbildningsförvaltningen,BUF,Lärare,person,nej,nej,ja
+fatima.persson,Fatima Persson,Barn- och utbildningsförvaltningen,BUF,Förskollärare,person,nej,ja,ja
+fredrik.aberg,Fredrik Åberg,Barn- och utbildningsförvaltningen,BUF,Lärare,person,nej,ja,ja
+magnus.hosseini,Magnus Hosseini,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,ja,ja
+jonas.hosseini,Jonas Hosseini,Barn- och utbildningsförvaltningen,BUF,Lärare,person,nej,ja,nej
+elin.ali,Elin Ali,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,ja,ja
+frida.bengtsson,Frida Bengtsson,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,ja,nej
+josefin.berg,Josefin Berg,Barn- och utbildningsförvaltningen,BUF,Rektor,person,nej,nej,ja
+ali.dahl,Ali Dahl,Barn- och utbildningsförvaltningen,BUF,Förskollärare,person,nej,ja,ja
+anders.svensson,Anders Svensson,Barn- och utbildningsförvaltningen,BUF,Rektor,person,nej,ja,ja
+nora.olsson,Nora Olsson,Barn- och utbildningsförvaltningen,BUF,Rektor,person,nej,ja,ja
+erik.hansson,Erik Hansson,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,ja,ja
+elin.hansson,Elin Hansson,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,ja,nej
+viktor.sjoberg,Viktor Sjöberg,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,ja,nej
+karin.pettersson,Karin Pettersson,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,ja,ja
+johan.ali,Johan Ali,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,nej,ja
+per.wikstrom,Per Wikström,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,ja,nej
+jonas.larsson,Jonas Larsson,Barn- och utbildningsförvaltningen,BUF,Förskollärare,person,nej,nej,nej
+lena.hedlund,Lena Hedlund,Barn- och utbildningsförvaltningen,BUF,Förskollärare,person,nej,ja,nej
+magnus.nilsson,Magnus Nilsson,Barn- och utbildningsförvaltningen,BUF,Lärare,person,nej,ja,ja
+ida.jonsson,Ida Jonsson,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,ja,nej
+tobias.lindqvist,Tobias Lindqvist,Barn- och utbildningsförvaltningen,BUF,Förskollärare,person,nej,ja,ja
+jesper.engstrom,Jesper Engström,Barn- och utbildningsförvaltningen,BUF,Lärare,person,nej,ja,ja
+frida.forsberg,Frida Forsberg,Barn- och utbildningsförvaltningen,BUF,Rektor,person,nej,ja,ja
+elin.yilmaz,Elin Yilmaz,Barn- och utbildningsförvaltningen,BUF,Förskollärare,person,nej,ja,ja
+nora.johansson,Nora Johansson,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,ja,ja
+ali.gustafsson,Ali Gustafsson,Barn- och utbildningsförvaltningen,BUF,Lärare,person,nej,ja,ja
+emma.jonsson,Emma Jonsson,Barn- och utbildningsförvaltningen,BUF,Lärare,person,nej,nej,ja
+jesper.svensson,Jesper Svensson,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,ja,ja
+josefin.wikstrom,Josefin Wikström,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,ja,ja
+cecilia.sandberg,Cecilia Sandberg,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,ja,ja
+mehmet.andersson,Mehmet Andersson,Barn- och utbildningsförvaltningen,BUF,Förskollärare,person,nej,ja,ja
+per.yilmaz,Per Yilmaz,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,ja,nej
+ingrid.hansson,Ingrid Hansson,Barn- och utbildningsförvaltningen,BUF,Rektor,person,nej,ja,ja
+mehmet.larsson,Mehmet Larsson,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,ja,nej
+cecilia.gustafsson,Cecilia Gustafsson,Barn- och utbildningsförvaltningen,BUF,Rektor,person,nej,ja,ja
+patrik.oberg,Patrik Öberg,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,ja,nej
+oskar.nilsson,Oskar Nilsson,Barn- och utbildningsförvaltningen,BUF,Rektor,person,nej,ja,nej
+per.ekstrom,Per Ekström,Barn- och utbildningsförvaltningen,BUF,Förskollärare,person,nej,ja,ja
+ahmed.andersson,Ahmed Andersson,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,ja,ja
+frida.jansson,Frida Jansson,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,ja,ja
+magnus.sjoberg,Magnus Sjöberg,Barn- och utbildningsförvaltningen,BUF,Rektor,person,nej,ja,ja
+anna.lindberg,Anna Lindberg,Barn- och utbildningsförvaltningen,BUF,Lärare,person,nej,nej,nej
+nora.pettersson,Nora Pettersson,Barn- och utbildningsförvaltningen,BUF,Lärare,person,nej,nej,ja
+tobias.jonsson,Tobias Jonsson,Barn- och utbildningsförvaltningen,BUF,Rektor,person,nej,ja,nej
+anna.gustafsson,Anna Gustafsson,Barn- och utbildningsförvaltningen,BUF,Lärare,person,nej,ja,nej
+tobias.nilsson,Tobias Nilsson,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,ja,ja
+ali.oberg,Ali Öberg,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,ja,ja
+mikael.bengtsson,Mikael Bengtsson,Barn- och utbildningsförvaltningen,BUF,Lärare,person,nej,nej,nej
+per.engstrom,Per Engström,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,ja,ja
+elin.strand,Elin Strand,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,ja,ja
+sara.berg,Sara Berg,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,ja,ja
+anders.holm,Anders Holm,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,nej,ja
+elin.sjoberg,Elin Sjöberg,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,ja,nej
+karin.aberg,Karin Åberg,Barn- och utbildningsförvaltningen,BUF,Förskollärare,person,nej,ja,ja
+oskar.sjoberg,Oskar Sjöberg,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,nej,ja
+henrik.lindberg,Henrik Lindberg,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,ja,ja
+klara.dahl,Klara Dahl,Barn- och utbildningsförvaltningen,BUF,Förskollärare,person,nej,nej,nej
+nora.eriksson,Nora Eriksson,Barn- och utbildningsförvaltningen,BUF,Förskollärare,person,nej,ja,nej
+hanna.ali,Hanna Ali,Barn- och utbildningsförvaltningen,BUF,Rektor,person,nej,nej,nej
+jonas.sjoberg,Jonas Sjöberg,Barn- och utbildningsförvaltningen,BUF,Förskollärare,person,nej,ja,ja
+fatima.bengtsson,Fatima Bengtsson,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,ja,nej
+fredrik.persson,Fredrik Persson,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,ja,nej
+gustav.lundgren,Gustav Lundgren,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,ja,nej
+henrik.gustafsson,Henrik Gustafsson,Barn- och utbildningsförvaltningen,BUF,Rektor,person,nej,nej,ja
+tobias.lundgren,Tobias Lundgren,Barn- och utbildningsförvaltningen,BUF,Rektor,person,nej,ja,ja
+sara.holm,Sara Holm,Barn- och utbildningsförvaltningen,BUF,Lärare,person,nej,nej,ja
+anna.aberg,Anna Åberg,Barn- och utbildningsförvaltningen,BUF,Lärare,person,nej,ja,ja
+lars.lundgren,Lars Lundgren,Barn- och utbildningsförvaltningen,BUF,Rektor,person,nej,ja,ja
+anders.lindberg,Anders Lindberg,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,nej,ja
+jesper.bengtsson,Jesper Bengtsson,Barn- och utbildningsförvaltningen,BUF,Förskollärare,person,nej,ja,nej
+daniel.oberg,Daniel Öberg,Barn- och utbildningsförvaltningen,BUF,Lärare,person,nej,ja,ja
+karin.hosseini,Karin Hosseini,Barn- och utbildningsförvaltningen,BUF,Rektor,person,nej,ja,nej
+karin.johansson,Karin Johansson,Barn- och utbildningsförvaltningen,BUF,Rektor,person,nej,nej,ja
+klara.yilmaz,Klara Yilmaz,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,ja,ja
+sofia.svensson,Sofia Svensson,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,ja,ja
+viktor.persson,Viktor Persson,Barn- och utbildningsförvaltningen,BUF,Förskollärare,person,nej,ja,nej
+klara.hedlund,Klara Hedlund,Barn- och utbildningsförvaltningen,BUF,Lärare,person,nej,ja,ja
+ebba.svensson,Ebba Svensson,Barn- och utbildningsförvaltningen,BUF,Fritidspedagog,person,nej,ja,ja
+daniel.lindberg,Daniel Lindberg,Barn- och utbildningsförvaltningen,BUF,Förskollärare,person,nej,nej,ja
+sofia.hosseini,Sofia Hosseini,Barn- och utbildningsförvaltningen,BUF,Skolsköterska,person,nej,ja,ja
+mats.johansson,Mats Johansson,Barn- och utbildningsförvaltningen,BUF,Förskollärare,person,nej,nej,nej
+sara.oberg,Sara Öberg,Barn- och utbildningsförvaltningen,BUF,Rektor,person,nej,ja,ja
+linnea.yilmaz,Linnea Yilmaz,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,nej,nej
+cecilia.nilsson,Cecilia Nilsson,Vård- och omsorgsförvaltningen,VOF,Arbetsterapeut,person,nej,ja,nej
+frida.nystrom,Frida Nyström,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,ja,ja
+lars.pettersson,Lars Pettersson,Vård- och omsorgsförvaltningen,VOF,Sjuksköterska,person,nej,ja,nej
+anders.andersson,Anders Andersson,Vård- och omsorgsförvaltningen,VOF,Undersköterska,person,nej,ja,ja
+daniel.sandberg,Daniel Sandberg,Vård- och omsorgsförvaltningen,VOF,Undersköterska,person,nej,ja,ja
+oskar.forsberg,Oskar Forsberg,Vård- och omsorgsförvaltningen,VOF,Undersköterska,person,nej,ja,nej
+ahmed.pettersson,Ahmed Pettersson,Vård- och omsorgsförvaltningen,VOF,Undersköterska,person,nej,nej,nej
+mehmet.johansson,Mehmet Johansson,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,ja,ja
+elin.karlsson,Elin Karlsson,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,ja,ja
+patrik.persson,Patrik Persson,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,nej,ja
+amira.hansson,Amira Hansson,Vård- och omsorgsförvaltningen,VOF,Undersköterska,person,nej,ja,nej
+oskar.svensson,Oskar Svensson,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,ja,ja
+per.karlsson,Per Karlsson,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,ja,ja
+emma.aberg,Emma Åberg,Vård- och omsorgsförvaltningen,VOF,Enhetschef,person,nej,nej,ja
+henrik.sjoberg,Henrik Sjöberg,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,ja,ja
+patrik.berg,Patrik Berg,Vård- och omsorgsförvaltningen,VOF,Sjuksköterska,person,nej,ja,ja
+elin.nilsson,Elin Nilsson,Vård- och omsorgsförvaltningen,VOF,Arbetsterapeut,person,nej,ja,ja
+daniel.pettersson,Daniel Pettersson,Vård- och omsorgsförvaltningen,VOF,Enhetschef,person,nej,ja,ja
+anders.sandberg,Anders Sandberg,Vård- och omsorgsförvaltningen,VOF,Enhetschef,person,nej,ja,ja
+malin.sjoberg,Malin Sjöberg,Vård- och omsorgsförvaltningen,VOF,Arbetsterapeut,person,nej,ja,nej
+emma.gustafsson,Emma Gustafsson,Vård- och omsorgsförvaltningen,VOF,Arbetsterapeut,person,nej,nej,ja
+klara.wikstrom,Klara Wikström,Vård- och omsorgsförvaltningen,VOF,Undersköterska,person,nej,ja,ja
+lars.wikstrom,Lars Wikström,Vård- och omsorgsförvaltningen,VOF,Sjuksköterska,person,nej,nej,nej
+ahmed.lindqvist,Ahmed Lindqvist,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,nej,nej
+jonas.lundgren,Jonas Lundgren,Vård- och omsorgsförvaltningen,VOF,Enhetschef,person,nej,ja,ja
+patrik.engstrom,Patrik Engström,Vård- och omsorgsförvaltningen,VOF,Arbetsterapeut,person,nej,ja,ja
+malin.lindberg,Malin Lindberg,Vård- och omsorgsförvaltningen,VOF,Undersköterska,person,nej,ja,ja
+erik.sandberg,Erik Sandberg,Vård- och omsorgsförvaltningen,VOF,Sjuksköterska,person,nej,ja,nej
+henrik.dahl,Henrik Dahl,Vård- och omsorgsförvaltningen,VOF,Undersköterska,person,nej,nej,ja
+nora.ali,Nora Ali,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,nej,ja
+maria.sandberg,Maria Sandberg,Vård- och omsorgsförvaltningen,VOF,Undersköterska,person,nej,ja,nej
+emma.eriksson,Emma Eriksson,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,ja,ja
+lars.strand,Lars Strand,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,ja,nej
+sofia.jansson,Sofia Jansson,Vård- och omsorgsförvaltningen,VOF,Enhetschef,person,nej,nej,nej
+jesper.hansson,Jesper Hansson,Vård- och omsorgsförvaltningen,VOF,Sjuksköterska,person,nej,ja,nej
+karin.jansson,Karin Jansson,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,ja,ja
+erik.dahl,Erik Dahl,Vård- och omsorgsförvaltningen,VOF,Undersköterska,person,nej,ja,ja
+fredrik.holm,Fredrik Holm,Vård- och omsorgsförvaltningen,VOF,Undersköterska,person,nej,ja,nej
+amira.forsberg,Amira Forsberg,Vård- och omsorgsförvaltningen,VOF,Enhetschef,person,nej,nej,nej
+malin.ali,Malin Ali,Vård- och omsorgsförvaltningen,VOF,Sjuksköterska,person,nej,ja,ja
+josefin.lindberg,Josefin Lindberg,Vård- och omsorgsförvaltningen,VOF,Enhetschef,person,nej,ja,ja
+ahmed.svensson,Ahmed Svensson,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,nej,nej
+oskar.larsson,Oskar Larsson,Vård- och omsorgsförvaltningen,VOF,Enhetschef,person,nej,ja,ja
+josefin.nilsson,Josefin Nilsson,Vård- och omsorgsförvaltningen,VOF,Undersköterska,person,nej,ja,ja
+anna.svensson,Anna Svensson,Vård- och omsorgsförvaltningen,VOF,Sjuksköterska,person,nej,nej,nej
+linnea.larsson,Linnea Larsson,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,ja,nej
+cecilia.nystrom,Cecilia Nyström,Vård- och omsorgsförvaltningen,VOF,Arbetsterapeut,person,nej,ja,ja
+hanna.holm,Hanna Holm,Vård- och omsorgsförvaltningen,VOF,Enhetschef,person,nej,nej,ja
+klara.ekstrom,Klara Ekström,Vård- och omsorgsförvaltningen,VOF,Undersköterska,person,nej,ja,ja
+jonas.svensson,Jonas Svensson,Vård- och omsorgsförvaltningen,VOF,Undersköterska,person,nej,nej,nej
+magnus.lundgren,Magnus Lundgren,Vård- och omsorgsförvaltningen,VOF,Arbetsterapeut,person,nej,ja,nej
+niklas.strand,Niklas Strand,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,nej,nej
+jonas.pettersson,Jonas Pettersson,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,ja,ja
+karin.lindberg,Karin Lindberg,Vård- och omsorgsförvaltningen,VOF,Undersköterska,person,nej,ja,ja
+jesper.karlsson,Jesper Karlsson,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,ja,nej
+sara.lundgren,Sara Lundgren,Vård- och omsorgsförvaltningen,VOF,Sjuksköterska,person,nej,ja,ja
+lars.svensson,Lars Svensson,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,nej,ja
+viktor.hedlund,Viktor Hedlund,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,ja,ja
+mehmet.sandberg,Mehmet Sandberg,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,nej,ja
+ida.eriksson,Ida Eriksson,Vård- och omsorgsförvaltningen,VOF,Enhetschef,person,nej,ja,nej
+anna.engstrom,Anna Engström,Vård- och omsorgsförvaltningen,VOF,Enhetschef,person,nej,ja,nej
+cecilia.oberg,Cecilia Öberg,Vård- och omsorgsförvaltningen,VOF,Arbetsterapeut,person,nej,nej,nej
+johan.dahl,Johan Dahl,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,ja,nej
+elin.bengtsson,Elin Bengtsson,Vård- och omsorgsförvaltningen,VOF,Enhetschef,person,nej,ja,nej
+malin.hedlund,Malin Hedlund,Vård- och omsorgsförvaltningen,VOF,Enhetschef,person,nej,ja,ja
+mats.lindberg,Mats Lindberg,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,nej,nej
+ebba.jansson,Ebba Jansson,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,ja,nej
+maria.aberg,Maria Åberg,Vård- och omsorgsförvaltningen,VOF,Undersköterska,person,nej,ja,nej
+cecilia.berg,Cecilia Berg,Vård- och omsorgsförvaltningen,VOF,Sjuksköterska,person,nej,ja,nej
+niklas.dahl,Niklas Dahl,Vård- och omsorgsförvaltningen,VOF,Undersköterska,person,nej,nej,nej
+ingrid.johansson,Ingrid Johansson,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,nej,ja
+anna.pettersson,Anna Pettersson,Vård- och omsorgsförvaltningen,VOF,Undersköterska,person,nej,ja,nej
+mats.berg,Mats Berg,Vård- och omsorgsförvaltningen,VOF,Sjuksköterska,person,nej,nej,ja
+emma.lindberg,Emma Lindberg,Vård- och omsorgsförvaltningen,VOF,Arbetsterapeut,person,nej,ja,nej
+ahmed.ekstrom,Ahmed Ekström,Vård- och omsorgsförvaltningen,VOF,Enhetschef,person,nej,ja,ja
+cecilia.persson,Cecilia Persson,Vård- och omsorgsförvaltningen,VOF,Enhetschef,person,nej,nej,nej
+oskar.dahl,Oskar Dahl,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,ja,nej
+helena.svensson,Helena Svensson,Vård- och omsorgsförvaltningen,VOF,Undersköterska,person,nej,ja,ja
+maria.olsson,Maria Olsson,Vård- och omsorgsförvaltningen,VOF,Undersköterska,person,nej,nej,ja
+nora.jansson,Nora Jansson,Vård- och omsorgsförvaltningen,VOF,Enhetschef,person,nej,nej,ja
+amira.sandberg,Amira Sandberg,Vård- och omsorgsförvaltningen,VOF,Enhetschef,person,nej,ja,ja
+amira.wikstrom,Amira Wikström,Vård- och omsorgsförvaltningen,VOF,Undersköterska,person,nej,ja,nej
+josefin.aberg,Josefin Åberg,Vård- och omsorgsförvaltningen,VOF,Arbetsterapeut,person,nej,ja,ja
+ahmed.hosseini,Ahmed Hosseini,Vård- och omsorgsförvaltningen,VOF,Enhetschef,person,nej,ja,nej
+sofia.lundgren,Sofia Lundgren,Vård- och omsorgsförvaltningen,VOF,Planerare,person,nej,ja,ja
+viktor.nystrom,Viktor Nyström,Vård- och omsorgsförvaltningen,VOF,Sjuksköterska,person,nej,ja,ja
+gustav.eriksson,Gustav Eriksson,Vård- och omsorgsförvaltningen,VOF,Undersköterska,person,nej,ja,nej
+oskar.hosseini,Oskar Hosseini,Vård- och omsorgsförvaltningen,VOF,Enhetschef,person,nej,nej,ja
+frida.hedlund,Frida Hedlund,Vård- och omsorgsförvaltningen,VOF,Enhetschef,person,nej,ja,nej
+lena.karlsson,Lena Karlsson,Samhällsbyggnadsförvaltningen,SBF,GIS-ingenjör,person,nej,ja,ja
+oskar.strand,Oskar Strand,Samhällsbyggnadsförvaltningen,SBF,Planarkitekt,person,nej,ja,ja
+ebba.aberg,Ebba Åberg,Samhällsbyggnadsförvaltningen,SBF,Planarkitekt,person,nej,ja,ja
+amira.sjoberg,Amira Sjöberg,Samhällsbyggnadsförvaltningen,SBF,Miljöinspektör,person,nej,ja,ja
+erik.forsberg,Erik Forsberg,Samhällsbyggnadsförvaltningen,SBF,Miljöinspektör,person,nej,ja,ja
+cecilia.johansson,Cecilia Johansson,Samhällsbyggnadsförvaltningen,SBF,Miljöinspektör,person,nej,ja,ja
+lena.dahl,Lena Dahl,Samhällsbyggnadsförvaltningen,SBF,GIS-ingenjör,person,nej,ja,ja
+karin.ali,Karin Ali,Samhällsbyggnadsförvaltningen,SBF,Planarkitekt,person,nej,ja,ja
+anna.wikstrom,Anna Wikström,Samhällsbyggnadsförvaltningen,SBF,Miljöinspektör,person,nej,ja,ja
+ali.hosseini,Ali Hosseini,Samhällsbyggnadsförvaltningen,SBF,Miljöinspektör,person,nej,ja,ja
+lars.ekstrom,Lars Ekström,Samhällsbyggnadsförvaltningen,SBF,Bygglovshandläggare,person,nej,ja,nej
+maria.jonsson,Maria Jonsson,Samhällsbyggnadsförvaltningen,SBF,Miljöinspektör,person,nej,ja,ja
+elin.larsson,Elin Larsson,Samhällsbyggnadsförvaltningen,SBF,Bygglovshandläggare,person,nej,ja,nej
+ebba.yilmaz,Ebba Yilmaz,Samhällsbyggnadsförvaltningen,SBF,GIS-ingenjör,person,nej,ja,ja
+ahmed.oberg,Ahmed Öberg,Samhällsbyggnadsförvaltningen,SBF,Bygglovshandläggare,person,nej,ja,ja
+jonas.hansson,Jonas Hansson,Samhällsbyggnadsförvaltningen,SBF,Miljöinspektör,person,nej,ja,ja
+cecilia.lindqvist,Cecilia Lindqvist,Samhällsbyggnadsförvaltningen,SBF,GIS-ingenjör,person,nej,ja,ja
+lars.hansson,Lars Hansson,Samhällsbyggnadsförvaltningen,SBF,Bygglovshandläggare,person,nej,ja,ja
+nora.jonsson,Nora Jonsson,Samhällsbyggnadsförvaltningen,SBF,Planarkitekt,person,nej,ja,ja
+anna.holm,Anna Holm,Samhällsbyggnadsförvaltningen,SBF,Miljöinspektör,person,nej,ja,nej
+hanna.eriksson,Hanna Eriksson,Samhällsbyggnadsförvaltningen,SBF,Planarkitekt,person,nej,ja,ja
+henrik.ekstrom,Henrik Ekström,Samhällsbyggnadsförvaltningen,SBF,Miljöinspektör,person,nej,ja,nej
+sara.bengtsson,Sara Bengtsson,Samhällsbyggnadsförvaltningen,SBF,Bygglovshandläggare,person,nej,ja,ja
+magnus.pettersson,Magnus Pettersson,Samhällsbyggnadsförvaltningen,SBF,GIS-ingenjör,person,nej,ja,ja
+josefin.svensson,Josefin Svensson,Samhällsbyggnadsförvaltningen,SBF,Bygglovshandläggare,person,nej,ja,ja
+per.sjoberg,Per Sjöberg,Samhällsbyggnadsförvaltningen,SBF,GIS-ingenjör,person,nej,ja,ja
+erik.nystrom,Erik Nyström,Samhällsbyggnadsförvaltningen,SBF,GIS-ingenjör,person,nej,ja,ja
+nora.bengtsson,Nora Bengtsson,Samhällsbyggnadsförvaltningen,SBF,Planarkitekt,person,nej,ja,ja
+helena.yilmaz,Helena Yilmaz,Samhällsbyggnadsförvaltningen,SBF,Planarkitekt,person,nej,ja,ja
+daniel.strand,Daniel Strand,Samhällsbyggnadsförvaltningen,SBF,Planarkitekt,person,nej,ja,ja
+fatima.pettersson,Fatima Pettersson,Samhällsbyggnadsförvaltningen,SBF,Planarkitekt,person,nej,ja,ja
+patrik.hedlund,Patrik Hedlund,Samhällsbyggnadsförvaltningen,SBF,Planarkitekt,person,nej,nej,nej
+jesper.sandberg,Jesper Sandberg,Samhällsbyggnadsförvaltningen,SBF,Miljöinspektör,person,nej,ja,ja
+henrik.strand,Henrik Strand,Samhällsbyggnadsförvaltningen,SBF,Planarkitekt,person,nej,ja,ja
+daniel.persson,Daniel Persson,Samhällsbyggnadsförvaltningen,SBF,GIS-ingenjör,person,nej,ja,ja
+magnus.ekstrom,Magnus Ekström,Teknik- och VA-förvaltningen,TVF,Arbetsledare,person,nej,ja,ja
+ali.hedlund,Ali Hedlund,Teknik- och VA-förvaltningen,TVF,Arbetsledare,person,nej,nej,ja
+fredrik.ali,Fredrik Ali,Teknik- och VA-förvaltningen,TVF,Drifttekniker VA,person,nej,ja,ja
+amira.pettersson,Amira Pettersson,Teknik- och VA-förvaltningen,TVF,Arbetsledare,person,nej,ja,ja
+ingrid.oberg,Ingrid Öberg,Teknik- och VA-förvaltningen,TVF,Processingenjör,person,nej,ja,ja
+johan.strand,Johan Strand,Teknik- och VA-förvaltningen,TVF,Drifttekniker VA,person,nej,ja,ja
+karin.larsson,Karin Larsson,Teknik- och VA-förvaltningen,TVF,Drifttekniker VA,person,nej,ja,nej
+fatima.johansson,Fatima Johansson,Teknik- och VA-förvaltningen,TVF,Fastighetstekniker,person,nej,ja,ja
+nora.svensson,Nora Svensson,Teknik- och VA-förvaltningen,TVF,Fastighetstekniker,person,nej,ja,nej
+mikael.strand,Mikael Strand,Teknik- och VA-förvaltningen,TVF,Arbetsledare,person,nej,ja,ja
+daniel.eriksson,Daniel Eriksson,Teknik- och VA-förvaltningen,TVF,Arbetsledare,person,nej,ja,ja
+klara.nilsson,Klara Nilsson,Teknik- och VA-förvaltningen,TVF,Processingenjör,person,nej,ja,ja
+elin.berg,Elin Berg,Teknik- och VA-förvaltningen,TVF,Arbetsledare,person,nej,ja,ja
+amira.ali,Amira Ali,Teknik- och VA-förvaltningen,TVF,Arbetsledare,person,nej,ja,ja
+tobias.sandberg,Tobias Sandberg,Teknik- och VA-förvaltningen,TVF,Drifttekniker VA,person,nej,ja,ja
+gustav.bengtsson,Gustav Bengtsson,Teknik- och VA-förvaltningen,TVF,Processingenjör,person,nej,ja,ja
+fredrik.hansson,Fredrik Hansson,Teknik- och VA-förvaltningen,TVF,Processingenjör,person,nej,ja,ja
+malin.eriksson,Malin Eriksson,Teknik- och VA-förvaltningen,TVF,Processingenjör,person,nej,ja,ja
+klara.lundgren,Klara Lundgren,Teknik- och VA-förvaltningen,TVF,Arbetsledare,person,nej,ja,ja
+malin.johansson,Malin Johansson,Teknik- och VA-förvaltningen,TVF,Processingenjör,person,nej,ja,nej
+helena.nystrom,Helena Nyström,Teknik- och VA-förvaltningen,TVF,Fastighetstekniker,person,nej,ja,ja
+cecilia.jansson,Cecilia Jansson,Teknik- och VA-förvaltningen,TVF,Arbetsledare,person,nej,nej,nej
+ebba.sjoberg,Ebba Sjöberg,Teknik- och VA-förvaltningen,TVF,Drifttekniker VA,person,nej,ja,ja
+karin.lundgren,Karin Lundgren,Teknik- och VA-förvaltningen,TVF,Fastighetstekniker,person,nej,ja,ja
+mehmet.nilsson,Mehmet Nilsson,Teknik- och VA-förvaltningen,TVF,Processingenjör,person,nej,ja,ja
+klara.strand,Klara Strand,Teknik- och VA-förvaltningen,TVF,Drifttekniker VA,person,nej,ja,ja
+lars.persson,Lars Persson,Teknik- och VA-förvaltningen,TVF,Processingenjör,person,nej,ja,ja
+per.holm,Per Holm,Teknik- och VA-förvaltningen,TVF,Processingenjör,person,nej,ja,ja
+ahmed.lundgren,Ahmed Lundgren,Teknik- och VA-förvaltningen,TVF,Drifttekniker VA,person,nej,ja,ja
+maria.andersson,Maria Andersson,Teknik- och VA-förvaltningen,TVF,Fastighetstekniker,person,nej,ja,ja
+mehmet.lindberg,Mehmet Lindberg,Teknik- och VA-förvaltningen,TVF,Processingenjör,person,nej,ja,ja
+viktor.ekstrom,Viktor Ekström,Teknik- och VA-förvaltningen,TVF,Drifttekniker VA,person,nej,ja,ja
+gustav.olsson,Gustav Olsson,Teknik- och VA-förvaltningen,TVF,Processingenjör,person,nej,ja,nej
+oskar.lundgren,Oskar Lundgren,Teknik- och VA-förvaltningen,TVF,Processingenjör,person,nej,ja,ja
+maria.bengtsson,Maria Bengtsson,Teknik- och VA-förvaltningen,TVF,Processingenjör,person,nej,nej,ja
+mats.oberg,Mats Öberg,Teknik- och VA-förvaltningen,TVF,Fastighetstekniker,person,nej,nej,ja
+klara.sandberg,Klara Sandberg,Teknik- och VA-förvaltningen,TVF,Fastighetstekniker,person,nej,ja,ja
+sofia.ali,Sofia Ali,Teknik- och VA-förvaltningen,TVF,Arbetsledare,person,nej,ja,ja
+patrik.olsson,Patrik Olsson,Teknik- och VA-förvaltningen,TVF,Arbetsledare,person,nej,ja,ja
+jonas.gustafsson,Jonas Gustafsson,Teknik- och VA-förvaltningen,TVF,Processingenjör,person,nej,ja,ja
+amira.persson,Amira Persson,Kultur- och fritidsförvaltningen,KFF,Bibliotekarie,person,nej,ja,ja
+magnus.andersson,Magnus Andersson,Kultur- och fritidsförvaltningen,KFF,Fritidsledare,person,nej,nej,ja
+maria.hedlund,Maria Hedlund,Kultur- och fritidsförvaltningen,KFF,Kulturutvecklare,person,nej,ja,nej
+sofia.forsberg,Sofia Forsberg,Kultur- och fritidsförvaltningen,KFF,Bibliotekarie,person,nej,ja,ja
+malin.olsson,Malin Olsson,Kultur- och fritidsförvaltningen,KFF,Kulturutvecklare,person,nej,ja,ja
+emma.wikstrom,Emma Wikström,Kultur- och fritidsförvaltningen,KFF,Bibliotekarie,person,nej,ja,ja
+frida.sjoberg,Frida Sjöberg,Kultur- och fritidsförvaltningen,KFF,Kulturutvecklare,person,nej,ja,nej
+tobias.ali,Tobias Ali,Kultur- och fritidsförvaltningen,KFF,Bibliotekarie,person,nej,nej,ja
+anders.larsson,Anders Larsson,Kultur- och fritidsförvaltningen,KFF,Fritidsledare,person,nej,ja,ja
+lena.lindqvist,Lena Lindqvist,Kultur- och fritidsförvaltningen,KFF,Kulturutvecklare,person,nej,ja,ja
+magnus.berg,Magnus Berg,Kultur- och fritidsförvaltningen,KFF,Kulturutvecklare,person,nej,ja,ja
+patrik.sandberg,Patrik Sandberg,Kultur- och fritidsförvaltningen,KFF,Fritidsledare,person,nej,nej,ja
+mikael.jonsson,Mikael Jonsson,Kultur- och fritidsförvaltningen,KFF,Fritidsledare,person,nej,nej,nej
+oskar.sandberg,Oskar Sandberg,Kultur- och fritidsförvaltningen,KFF,Fritidsledare,person,nej,ja,ja
+cecilia.lundgren,Cecilia Lundgren,Kultur- och fritidsförvaltningen,KFF,Bibliotekarie,person,nej,ja,ja
+patrik.hosseini,Patrik Hosseini,Kultur- och fritidsförvaltningen,KFF,Kulturutvecklare,person,nej,ja,ja
+elin.andersson,Elin Andersson,Kultur- och fritidsförvaltningen,KFF,Bibliotekarie,person,nej,ja,ja
+patrik.strand,Patrik Strand,Kultur- och fritidsförvaltningen,KFF,Fritidsledare,person,nej,ja,ja
+helena.hosseini,Helena Hosseini,Kultur- och fritidsförvaltningen,KFF,Fritidsledare,person,nej,ja,ja
+ali.eriksson,Ali Eriksson,Kultur- och fritidsförvaltningen,KFF,Kulturutvecklare,person,nej,nej,ja
+jesper.jansson,Jesper Jansson,Kultur- och fritidsförvaltningen,KFF,Kulturutvecklare,person,nej,ja,ja
+sofia.hedlund,Sofia Hedlund,Kultur- och fritidsförvaltningen,KFF,Kulturutvecklare,person,nej,ja,ja
+helena.wikstrom,Helena Wikström,Kultur- och fritidsförvaltningen,KFF,Bibliotekarie,person,nej,ja,nej
+johan.aberg,Johan Åberg,Kultur- och fritidsförvaltningen,KFF,Fritidsledare,person,nej,ja,nej
+emma.andersson,Emma Andersson,Kultur- och fritidsförvaltningen,KFF,Kulturutvecklare,person,nej,ja,ja
+svc_backup,Tjänstekonto backup,IT-avdelningen,ITA,Tjänstekonto,tjänstekonto,ja,ej tillämpligt,ej tillämpligt
+svc_sql,Tjänstekonto SQL,IT-avdelningen,ITA,Tjänstekonto,tjänstekonto,ja,ej tillämpligt,ej tillämpligt
+svc_scan,Tjänstekonto sårbarhetsskanning,IT-avdelningen,ITA,Tjänstekonto,tjänstekonto,ja,ej tillämpligt,ej tillämpligt
+svc_print,Tjänstekonto utskrift,IT-avdelningen,ITA,Tjänstekonto,tjänstekonto,ja,ej tillämpligt,ej tillämpligt
+adm-ida,Ida Bengtsson (admin),IT-avdelningen,ITA,Administratörskonto,admin,ja,ja,ja
+adm-elin,Elin Lindberg (admin),IT-avdelningen,ITA,Administratörskonto,admin,ja,ja,ja
+adm-cecilia,Cecilia Sjöberg (admin),IT-avdelningen,ITA,Administratörskonto,admin,ja,ja,ja
+adm-klara,Klara Larsson (admin),IT-avdelningen,ITA,Administratörskonto,admin,ja,ja,ja
+adm-tobias,Tobias Hosseini (admin),IT-avdelningen,ITA,Administratörskonto,admin,ja,ja,ja
