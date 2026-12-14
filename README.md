@@ -70,6 +70,10 @@ Installera tar-filen under *Apps > Manage Apps > Install app from file* eller me
 
 **Budskap att lämna.** NIS2 kräver att kommunen kan upptäcka, bedöma och rapportera inom 24 och 72 timmar, och visa ledningen att åtgärderna enligt art. 21 fungerar. Samma data och samma plattform ger svaren till alla tre rollerna.
 
+## Introduktionspresentation
+
+`docs/NIS2_demo_introduktion.pptx` (och `.pdf`) är en tolv bilder lång presentation som introducerar NIS2, rapporteringsklockan och scenariot före demon. Bilderna har talaranteckningar. Den byggs med `python3 tools/build_presentation.py` (kräver `python-pptx`).
+
 ## Bygga om appen
 
 ```bash
